@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Félix · Portfólio</title>
+<meta name="claude:search" content="Portfólio bilíngue (português e inglês) de um desenvolvedor ABAP SAP. Abre com um cabeçalho sobre a pessoa e botão de currículo; um seletor troca entre trabalhos de ABAP SAP (estudos de caso com trechos de código, stack com CDS e OData, e estudos em andamento) e de mobile e automação (serviços, projetos e processo), com formulário de contato. Parece um site de portfólio de desenvolvedor.">
+<meta name="description" content="Lucas Lemes Félix: desenvolvedor ABAP SAP (SD e FI) com integrações em Node.js, automações em Python e apps em Flutter. Estudos de caso, projetos e contato.">
+<!-- Prévia do link ao compartilhar (LinkedIn, WhatsApp). og:image e og:url precisam do endereço completo onde o site estiver publicado. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lfelix">
+<meta property="og:title" content="Lucas Lemes Félix · Desenvolvedor ABAP SAP">
+<meta property="og:description" content="Estudos de caso em SAP SD e FI, integrações SAP com Node.js e SQL Server, automações em Python e apps em Flutter.">
+<meta property="og:url" content="https://lfelix05.github.io/">
+<meta property="og:image" content="https://lfelix05.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230a2c52'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ELF%3C/text%3E%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23c1121f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio e técnico, como uma especificação bem escrita.
+   IDEA: a página se comporta como uma prancha técnica de integração de sistemas.
+   PICTURE: o fluxo SAP → HTTP → Node → SQL Server → app de vendas; na aba mobile, barras de antes e depois.
+   COLOUR and TYPE: ABAP SAP escuro, mobile claro, cabeçalho azul-prússia com carmim; Literata, mono só em código.
+   LAYOUT: cabeçalho sobre mim, abas, figura grande, fichas de casos, grade de projetos, contato com formulário. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#4d5462,#a3abb8);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f4f6f9,#161a22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:68ch}a{color:var(--blue)}
+code,pre{font:500 .86em "JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere}pre{overflow-x:auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* Idioma: cada texto existe em PT e EN; só o do idioma atual aparece. */
+:root[data-lang=pt] body [lang=en],:root[data-lang=en] body [lang=pt-BR]{display:none!important}
+/* Cada aba tem a sua paleta: ABAP SAP escura, Mobile clara. @property permite animar a troca. */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#10131a}
+@property --mute{syntax:"<color>";inherits:true;initial-value:#4d5462}
+@property --line{syntax:"<color>";inherits:true;initial-value:#d9dde4}
+@property --soft{syntax:"<color>";inherits:true;initial-value:#f4f6f9}
+@property --red{syntax:"<color>";inherits:true;initial-value:#c1121f}
+@property --blue{syntax:"<color>";inherits:true;initial-value:#0b4f8a}
+body{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--line .7s ease,--soft .7s ease,--red .7s ease,--blue .7s ease}
+body[data-mode=sap]{color-scheme:dark;--bg:#0f1217;--ink:#e8ebf1;--mute:#a3abb8;--line:#2a303b;--soft:#161a22;--red:#ff5a63;--blue:#6fb3f0}
+body[data-mode=mob]{color-scheme:light;--bg:#ffffff;--ink:#10131a;--mute:#4d5462;--line:#d9dde4;--soft:#f4f6f9;--red:#c1121f;--blue:#0b4f8a}
+body[data-mode=sap] [data-for=mob],body[data-mode=mob] [data-for=sap]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-mode="sap">
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+.top .brand{font-size:18px;font-weight:700;margin-right:auto;color:var(--ink);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{color:var(--red)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:600 13px Literata,Georgia,serif;min-width:44px;min-height:36px;border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.top nav{gap:0 14px}.top nav a{font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#sobre">Lfelix</a>
+  <nav aria-label="Seções">
+    <a href="#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a>
+    <a data-for="sap" href="#casos"><span lang="pt-BR">Casos SAP</span><span lang="en">SAP cases</span></a>
+    <a data-for="sap" href="#estudos"><span lang="pt-BR">Estudando</span><span lang="en">Learning</span></a>
+    <a data-for="mob" href="#servicos"><span lang="pt-BR">Serviços</span><span lang="en">Services</span></a>
+    <a data-for="mob" href="#projetos"><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></a>
+    <a data-for="mob" href="#stack-mobile">Stack</a>
+    <a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" id="lPt" aria-pressed="true">PT</button><button type="button" id="lEn" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<style>
+.me{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(28px,3.5vw,44px);background:linear-gradient(120deg,#081f3b 0%,#0b4f8a 22%,#0a2c52 42%,#0e5a7a 62%,#0a2c52 80%,#081f3b 100%);background-size:300% 300%;animation:meflow 22s ease-in-out infinite alternate;position:relative;overflow:hidden;color:#f3f6fb;--mute:#c4d3e6;--line:rgba(255,255,255,.28);--bg:#0a2c52;--red:#ff7a82;--blue:#ffffff;border-bottom:4px solid #c1121f}
+/* Gradiente animado: o fundo é 3x maior que o cabeçalho e desliza devagar. Um brilho carmim difuso passeia por cima. */
+@keyframes meflow{0%{background-position:0% 30%}50%{background-position:100% 70%}100%{background-position:40% 100%}}
+.me::before{content:"";position:absolute;width:60vmax;height:60vmax;left:-20vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(193,18,31,.22),transparent 65%);animation:meglow 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes meglow{to{transform:translate(70vw,25vmax)}}
+.me .wrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mono{width:clamp(112px,13vw,168px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#f3f6fb 0%,#d7e2ef 100%);box-shadow:6px 6px 0 #c1121f}
+.mono img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.me h1{font-size:clamp(34px,4.6vw,50px);margin-bottom:8px}
+.me .sub{color:var(--red);font-weight:600;margin-bottom:12px}
+.me p{color:var(--mute);font-size:16.5px}
+.me .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.me .links a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;color:#fff;border:1.5px solid rgba(255,255,255,.45);transition:background-color .2s,border-color .2s,box-shadow .2s}
+.me .links a:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.me .links a.cv{background:#f3f6fb;color:#0a2c52;border-color:#f3f6fb}
+.me .links a.cv:hover{background:#fff;box-shadow:3px 3px 0 #c1121f}
+.me .links svg{width:18px;height:18px;flex:none;fill:currentColor}
+@media(max-width:600px){.me .links a{flex:1 1 auto;justify-content:center}}
+.time{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.time li{position:relative;padding:0 0 16px 22px}
+.time li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.time b{display:block;font-size:16px}.time span{font-size:14.5px;color:var(--mute)}
+@media(max-width:960px){.me .wrap{grid-template-columns:auto minmax(0,1fr)}.time{grid-column:1/-1}}
+@media(max-width:600px){.me .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="me" id="sobre"><div class="wrap">
+  <div class="mono"><img src="foto-lucas.webp" alt="Foto de Lucas Lemes Félix" width="480" height="480"></div>
+  <div>
+    <h1>Lucas Lemes Félix</h1>
+    <div class="sub"><span lang="pt-BR">Desenvolvedor ABAP SAP · Apps em Flutter · Automação em Python</span><span lang="en">SAP ABAP Developer · Flutter apps · Python automation</span></div>
+    <p lang="pt-BR">Comecei na automação comercial da Unimarka Distribuidora, no Espírito Santo, cuidando das campanhas de desconto e das cargas de dados para o sistema de vendas. Automatizar essas cargas me levou ao SAP, e desde junho de 2026 trabalho como desenvolvedor ABAP. Fora do SAP, desenvolvo apps em Flutter e automações em Python. Sou formando em Sistemas de Informação e tenho inglês avançado.</p>
+    <p lang="en">I started in the sales automation team at Unimarka Distribuidora, a wholesale distributor in Espírito Santo, Brazil, managing discount campaigns and data loads for the sales system. Automating those loads led me to SAP, and since June 2026 I have worked as an ABAP developer. Outside SAP, I build Flutter apps and Python automations. I am finishing a bachelor's degree in Information Systems and speak advanced English.</p>
+    <div class="links">
+      <a href="https://github.com/Lfelix05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/lucas-lemes-f%C3%A9lix-649034325"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.2h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9v5.6h-4z"/></svg>LinkedIn</a>
+      <a class="cv" lang="pt-BR" href="curriculo-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Baixar currículo (PDF)</a><a class="cv" lang="en" href="resume-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Download résumé (PDF)</a>
+    </div>
+  </div>
+  <ol class="time">
+    <li><b><span lang="pt-BR">Desenvolvedor ABAP SAP</span><span lang="en">SAP ABAP Developer</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">jun/2026 – atual</span><span lang="en">Jun 2026 – present</span></span></li>
+    <li><b><span lang="pt-BR">Assistente de Automação Comercial</span><span lang="en">Sales Automation Assistant</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">ago/2025 – jun/2026</span><span lang="en">Aug 2025 – Jun 2026</span></span></li>
+    <li><b><span lang="pt-BR">Bacharelado em Sistemas de Informação</span><span lang="en">B.Sc. in Information Systems</span></b><span>UNESC · <span lang="pt-BR">jan/2023 – dez/2026</span><span lang="en">Jan 2023 – Dec 2026</span></span></li>
+  </ol>
+</div></section>
+
+<style>
+.who{background:var(--bg);border-bottom:1px solid var(--line)}
+.who .wrap{display:flex;justify-content:center;padding:6px max(5vw,16px) 0}
+.seg{position:relative;display:inline-flex;gap:clamp(20px,5vw,56px)}
+.seg button{font:600 clamp(18px,2.2vw,22px) Literata,Georgia,serif;min-height:52px;padding:8px 2px 12px;border:0;background:none;color:var(--mute);cursor:pointer;transition:color .3s}
+.seg button:hover,.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .ind{position:absolute;bottom:-1px;height:3px;border-radius:3px;background:var(--red);transition:left .35s ease,width .35s ease}
+@media(max-width:600px){.seg{gap:22px}}
+</style>
+<div class="who"><div class="wrap">
+  <div class="seg" role="group" aria-label="Área / Area">
+    <button type="button" id="bSap" aria-pressed="true">ABAP SAP</button>
+    <button type="button" id="bMob" aria-pressed="false"><span lang="pt-BR">Mobile e automação</span><span lang="en">Mobile &amp; automation</span></button>
+    <span class="ind" aria-hidden="true"></span>
+  </div>
+</div></div>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.role{color:var(--red);font-size:16px;margin-bottom:14px;font-weight:600}
+.hero .big{font-size:clamp(34px,4.6vw,50px);margin-bottom:18px}
+.hero p{font-size:18px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}.btn.main:hover{background:var(--red);border-color:var(--red)}
+.flow{position:relative;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:26px clamp(16px,3vw,30px)}
+.flow .cap{font-size:14px;color:var(--mute);margin-bottom:16px}
+.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.node{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px;box-shadow:4px 4px 0 var(--line)}
+.node strong{display:block;font-size:17px}.node span{font-size:14px;color:var(--mute)}
+.node.sap{border-color:var(--blue);box-shadow:4px 4px 0 color-mix(in srgb,var(--blue) 28%,transparent)}.node.sap strong{color:var(--blue)}
+.note{font-size:14px;color:var(--mute);border-left:2px solid var(--red);padding-left:12px;line-height:1.45}
+.link{height:30px;width:15em;max-width:100%;display:flex;justify-content:center;align-items:center;position:relative}
+.link::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--ink)}
+.link em{position:relative;background:var(--soft);font:500 12px "JetBrains Mono",monospace;font-style:normal;color:var(--red);padding:0 6px}
+.res .row{padding:12px 0;border-top:1px solid var(--line)}
+.res .lbl{font-weight:600;font-size:16px;margin-bottom:8px}
+.res .bars{display:grid;gap:6px}
+.res .bar{height:30px;border-radius:5px;position:relative;min-width:6px}
+.res .bar>span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap}
+.res .old{background:color-mix(in srgb,var(--mute) 22%,transparent)}
+.res .new{background:var(--red)}
+.res .new>span{left:calc(100% + 10px);color:var(--red);font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.link{width:100%}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div data-for="sap">
+    <div class="role"><span lang="pt-BR">Desenvolvedor ABAP SAP · SD e FI</span><span lang="en">SAP ABAP Developer · SD and FI</span></div>
+    <h2 class="big"><span lang="pt-BR">Conecto o SAP ao que está fora dele.</span><span lang="en">I connect SAP to everything outside it.</span></h2>
+    <p lang="pt-BR">Desenvolvo e corrijo processos em ABAP, crio CDS Views e serviços OData, investigo comportamentos de programas standard e construo integrações e automações em Node.js e Python.</p>
+    <p lang="en">I build and fix ABAP processes, create CDS views and OData services, investigate the behaviour of standard programs, and build integrations and automations with Node.js and Python.</p>
+    <div class="cta"><a class="btn main" href="#casos"><span lang="pt-BR">Ver estudos de caso</span><span lang="en">See case studies</span></a><a class="btn" href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></div>
+  </div>
+  <div data-for="mob">
+    <div class="role"><span lang="pt-BR">Automações, integrações e apps</span><span lang="en">Automations, integrations and apps</span></div>
+    <h2 class="big"><span lang="pt-BR">Tiro o trabalho repetitivo do seu dia.</span><span lang="en">I take the repetitive work off your day.</span></h2>
+    <p lang="pt-BR">Transformo planilhas e tarefas manuais em processos automáticos, conecto sistemas que hoje não conversam e desenvolvo apps Android sob medida. Você recebe o projeto funcionando, com código e documentação.</p>
+    <p lang="en">I turn spreadsheets and manual tasks into automatic processes, connect systems that don't talk to each other, and build custom Android apps. You get a working project, with source code and documentation.</p>
+    <div class="cta"><a class="btn main" href="#contato"><span lang="pt-BR">Pedir um orçamento</span><span lang="en">Request a quote</span></a><a class="btn" href="#servicos"><span lang="pt-BR">Ver serviços</span><span lang="en">See services</span></a></div>
+  </div>
+  <figure class="flow res" data-for="mob" aria-label="Antes e depois / Before and after">
+    <div class="cap"><span lang="pt-BR">Resultados de automações que já entreguei</span><span lang="en">Results from automations I have delivered</span></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Cadastro de 10 a 15 campanhas de desconto</span><span lang="en">Setting up 10 to 15 discount campaigns</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: uma tarde</span><span lang="en">Before: an afternoon</span></span></div><div class="bar new" style="width:22%"><span><span lang="pt-BR">Depois: cerca de 1 hora</span><span lang="en">After: about 1 hour</span></span></div></div></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Pedidos conferidos à mão todos os dias</span><span lang="en">Orders checked by hand every day</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: 10 a 20 por dia</span><span lang="en">Before: 10 to 20 a day</span></span></div><div class="bar new" style="width:2%"><span><span lang="pt-BR">Depois: nenhum</span><span lang="en">After: none</span></span></div></div></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Etapas manuais para enviar dados entre sistemas</span><span lang="en">Manual steps to move data between systems</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: exportar, importar, conferir</span><span lang="en">Before: export, import, check</span></span></div><div class="bar new" style="width:2%"><span><span lang="pt-BR">Depois: envio automático</span><span lang="en">After: automatic</span></span></div></div></div>
+  </figure>
+  <figure class="flow" data-for="sap" aria-label="SAP → Node.js → SQL Server">
+    <div class="cap"><span lang="pt-BR">Uma integração que desenvolvi de ponta a ponta</span><span lang="en">An integration I built end to end</span></div>
+    <div class="step"><div class="node sap"><strong>SAP ERP</strong><span><span lang="pt-BR">ABAP · cadastro e validação das campanhas</span><span lang="en">ABAP · campaign setup and validation</span></span></div><div class="note"><span lang="pt-BR">Regras de negócio num só lugar: o SAP é a fonte da verdade.</span><span lang="en">Business rules in one place: SAP is the single source of truth.</span></div></div>
+    <div class="link"><em><span lang="pt-BR">HTTP · XML</span><span lang="en">HTTP · XML</span></em></div>
+    <div class="step"><div class="node"><strong>API Node.js</strong><span><span lang="pt-BR">recebe o XML e chama a procedure</span><span lang="en">receives the XML, calls the procedure</span></span></div><div class="note"><span lang="pt-BR">Disparo por job agendado ou por botão de reenvio.</span><span lang="en">Triggered by a scheduled job or a resend button.</span></div></div>
+    <div class="link"><em>stored procedure</em></div>
+    <div class="step"><div class="node"><strong>SQL Server</strong><span><span lang="pt-BR">lê o XML e insere ou atualiza</span><span lang="en">reads the XML, inserts or updates</span></span></div><div class="note"><span lang="pt-BR">As regras de gravação ficam na procedure, perto dos dados.</span><span lang="en">Write rules live in the procedure, next to the data.</span></div></div>
+    <div class="link"><em><span lang="pt-BR">status de volta ao SAP</span><span lang="en">status back to SAP</span></em></div>
+    <div class="step"><div class="node"><strong><span lang="pt-BR">App de vendas</span><span lang="en">Sales app</span></strong><span><span lang="pt-BR">campanhas disponíveis em campo</span><span lang="en">campaigns available in the field</span></span></div><div class="note"><span lang="pt-BR">Falhas aparecem num log dentro do SAP.</span><span lang="en">Failures show up in a log inside SAP.</span></div></div>
+  </figure>
+</div></section>
+
+<style>
+.casos{background:var(--soft);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:28px}
+.head p{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .2s ease}
+.case:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.case.away{opacity:0;transform:none;box-shadow:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags>span{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tags>span.m{border-color:var(--blue);color:var(--blue);font-weight:600}
+.case h3{margin-bottom:10px}.case>p{color:var(--mute);font-size:16px}
+.metric{margin:6px 0 16px;padding:12px 14px;border-left:3px solid var(--red);background:var(--soft);font-size:16px}
+.metric b{display:block;font-size:22px;line-height:1.2;color:var(--red)}
+.read{margin-top:auto;font:600 16px Literata,Georgia,serif;color:var(--blue);background:none;border:0;border-top:1px solid var(--line);padding:12px 0 0;min-height:44px;cursor:pointer;width:100%;text-align:left}
+.read:hover{color:var(--red)}
+.dlg{width:min(780px,calc(100% - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dlg[open]{display:flex;flex-direction:column}
+.dlg>*{will-change:opacity}
+.dlg::backdrop{background:rgba(5,8,14,.6);backdrop-filter:blur(3px)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+html:has(.dlg[open]){overflow:hidden}
+.dlg header{display:flex;align-items:flex-start;gap:16px;padding:22px clamp(18px,4vw,32px) 16px;border-bottom:1px solid var(--line)}
+.dlg header h3{font-size:clamp(22px,3vw,28px)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.dlg .body{overflow-y:auto;padding:8px clamp(18px,4vw,32px) 24px}
+.dlg h4{font-size:16px;margin:20px 0 6px;color:var(--red)}
+.dlg p,.dlg li{font-size:16.5px}.dlg ul{padding-left:1.2em;margin:0 0 .8em}.dlg li{margin-bottom:6px}
+.code{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+.code .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.code .cp{font:600 13px Literata,Georgia,serif;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.code pre{margin:0;padding:14px 16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.code .c{color:var(--mute);font-style:italic}
+.dlg .hint{font-size:14px;color:var(--mute)}
+.dlg footer{display:flex;justify-content:space-between;gap:12px;padding:12px clamp(18px,4vw,32px);border-top:1px solid var(--line)}
+.dlg footer button{font:600 15px Literata,Georgia,serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.dlg footer button:disabled{opacity:.35;cursor:default}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band casos" id="casos" data-for="sap"><div class="wrap">
+  <div class="head"><h2><span lang="pt-BR">Estudos de caso</span><span lang="en">Case studies</span></h2><p><span lang="pt-BR">Projetos reais de trabalho, descritos sem dados ou nomes internos da empresa.</span><span lang="en">Real work projects, described without the company's internal data or names.</span></p></div>
+  <div class="grid" id="caseGrid"></div>
+  <dialog class="dlg" id="caseDlg" aria-labelledby="dlgTitle">
+    <header><div style="flex:1"><div class="tags" id="dlgTags"></div><h3 id="dlgTitle"></h3></div><button class="x" type="button" id="dlgClose" aria-label="Fechar / Close">×</button></header>
+    <div class="body" id="dlgBody"></div>
+    <footer><button type="button" id="dlgPrev">← <span lang="pt-BR">Caso anterior</span><span lang="en">Previous</span></button><button type="button" id="dlgNext"><span lang="pt-BR">Próximo caso</span><span lang="en">Next</span> →</button></footer>
+  </dialog>
+</div></section>
+
+<style>
+.svc{background:var(--soft);border-block:1px solid var(--line)}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sv{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:22px}
+.sv h3{margin-bottom:10px}.sv p{font-size:16px;color:var(--mute)}
+.sv ul{padding-left:1.1em;margin:0;font-size:15.5px}
+.sv .ex{margin-top:14px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.sv .ex b{color:var(--red)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}.steps li>span{font-size:15.5px;color:var(--mute)}
+@media(max-width:960px){.svcs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="servicos" data-for="mob"><div class="wrap">
+  <div class="head"><h2><span lang="pt-BR">O que eu faço por você</span><span lang="en">What I can do for you</span></h2><p><span lang="pt-BR">Projetos sob medida, do entendimento do problema à entrega.</span><span lang="en">Custom projects, from understanding the problem to delivery.</span></p></div>
+  <div class="svcs" id="svcGrid"></div>
+</div></section>
+
+<section class="band" id="processo" data-for="mob"><div class="wrap">
+  <div class="head"><h2><span lang="pt-BR">Como trabalho</span><span lang="en">How I work</span></h2></div>
+  <ol class="steps" id="stepList"></ol>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 14px 30px rgba(0,0,0,.12)}
+/* "Link esticado": o link do título cobre o card inteiro; os outros links ficam por cima e continuam clicáveis. */
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card h3 a:focus-visible{outline:none}.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.card:hover h3 a{color:var(--blue)}
+.card .gh{display:inline-flex;align-items:center;gap:6px}
+.card .gh svg{width:17px;height:17px;fill:currentColor}
+.card .kind{font-size:14px;color:var(--red);font-weight:600;margin-bottom:6px}
+.card h3{margin-bottom:10px}.card p{font-size:16px;color:var(--mute)}
+.card ul{padding-left:1.1em;margin:0 0 14px;font-size:15.5px}
+.links2{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+.links2 a{position:relative;z-index:1;font-weight:600;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:960px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projetos" data-for="mob"><div class="wrap">
+  <div class="head"><h2><span lang="pt-BR">Projetos que você pode ver funcionando</span><span lang="en">Projects you can see working</span></h2><p><span lang="pt-BR">Código aberto no GitHub: dá para conferir como eu trabalho.</span><span lang="en">Open source on GitHub, so you can check how I work.</span></p></div>
+  <div class="proj" id="projGrid"></div>
+</div></section>
+
+<section class="band stack" id="stack-mobile" data-for="mob"><div class="wrap">
+  <div class="head"><h2>Stack</h2><p><span lang="pt-BR">Tecnologias que uso nos meus projetos públicos no GitHub.</span><span lang="en">Technologies I use in my public GitHub projects.</span></p></div>
+  <div class="cols" id="stackMob"></div>
+</div></section>
+
+<style>
+.stack{background:var(--soft);border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cols h3{font-size:18px;margin-bottom:10px;color:var(--blue)}
+.cols ul{list-style:none;padding:0;margin:0}.cols li{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+@media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stack" id="stack" data-for="sap"><div class="wrap">
+  <div class="head"><h2>Stack</h2></div>
+  <div class="cols" id="stackCols"></div>
+</div></section>
+
+<style>
+.learn .wrap>.head p{max-width:60ch}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lc{border:1px dashed var(--line);border-radius:10px;padding:22px;position:relative}
+.lc .st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);margin-bottom:10px}
+.lc h3{font-size:20px;margin-bottom:8px}.lc p{font-size:15.5px;color:var(--mute);margin:0}
+.goal{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 18px;border-left:3px solid var(--red);background:var(--soft);font-size:16px}
+.goal b{color:var(--red)}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn" id="estudos" data-for="sap"><div class="wrap">
+  <div class="head"><h2><span lang="pt-BR">Estudando agora</span><span lang="en">Currently learning</span></h2><p><span lang="pt-BR">Já crio e mantenho CDS Views e serviços OData no trabalho. O próximo passo é o modelo atual de desenvolvimento ABAP, que ainda estou estudando.</span><span lang="en">I already create and maintain CDS views and OData services at work. My next step is the current ABAP development model, which I am still studying.</span></p></div>
+  <div class="lgrid" id="learnGrid"></div>
+  <div class="goal"><b><span lang="pt-BR">Meta</span><span lang="en">Goal</span></b><span><span lang="pt-BR">Certificação SAP Certified Associate – Back-End Developer – ABAP Cloud (C_ABAPD)</span><span lang="en">SAP Certified Associate – Back-End Developer – ABAP Cloud certification (C_ABAPD)</span></span></div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{margin-bottom:12px}.contact p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.contact .cta a{border-color:var(--bg);color:var(--bg)}
+.contact .cta a.main{background:var(--bg);color:var(--ink)}
+.contact .cta a:hover{border-color:var(--red)}
+.contact small{display:block;margin-top:40px;font-size:14px;opacity:.7}
+.contact .cols2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;font:16px Literata,Georgia,serif;padding:11px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,var(--ink));color:var(--bg)}
+.form select option{background:var(--ink);color:var(--bg)}
+/* A faixa de contato usa as cores invertidas da aba, então os controles nativos precisam do esquema oposto. */
+body[data-mode=sap] .contact{color-scheme:light}body[data-mode=mob] .contact{color-scheme:dark}
+.form textarea{min-height:150px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red)}
+.form .send{justify-self:start;font:600 16px Literata,Georgia,serif;min-height:48px;padding:0 24px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.form .send:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.status{font-size:15px;min-height:1.5em;margin:0}
+.status.ok,.status.err{font-weight:600}.status.ok::before{content:"✓ "}.status.err::before{content:"! "}
+@media(max-width:860px){.contact .cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contato"><div class="wrap cols2"><div>
+  <h2 data-for="sap"><span lang="pt-BR">Vamos conversar</span><span lang="en">Let's talk</span></h2>
+  <p data-for="sap"><span lang="pt-BR">Estou aberto a oportunidades em consultorias e times SAP. Mande uma mensagem pelo formulário ou fale comigo pelo LinkedIn.</span><span lang="en">I am open to opportunities at SAP consultancies and teams, including remote roles. Send a message through the form or reach me on LinkedIn.</span></p>
+  <h2 data-for="mob"><span lang="pt-BR">Conte o que você precisa</span><span lang="en">Tell me what you need</span></h2>
+  <p data-for="mob"><span lang="pt-BR">Descreva a tarefa que toma o seu tempo ou o sistema que precisa conversar com outro. Eu respondo com perguntas para entender o problema e, depois, com uma proposta de escopo, prazo e valor.</span><span lang="en">Describe the task that eats your time, or the system that needs to talk to another one. I reply with questions to understand the problem, then with a proposal covering scope, timeline and price.</span></p>
+  <div class="cta">
+    <a class="btn main" href="https://www.linkedin.com/in/lucas-lemes-f%C3%A9lix-649034325">LinkedIn</a>
+    <a class="btn" href="https://github.com/Lfelix05">GitHub · Lfelix05</a>
+  </div>
+  <small>Lucas Lemes Félix · Colatina, ES · <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></small>
+  </div>
+  <form class="form" id="cform" novalidate>
+    <div><label for="fNome"><span lang="pt-BR">Nome</span><span lang="en">Name</span></label><input id="fNome" name="nome" autocomplete="name" required></div>
+    <div><label for="fEmail"><span lang="pt-BR">Seu e-mail</span><span lang="en">Your email</span></label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+    <div class="full"><label for="fAssunto"><span lang="pt-BR">Assunto</span><span lang="en">Subject</span></label>
+      <select id="fAssunto" name="assunto"><option value="vaga"></option><option value="freelance"></option><option value="outro"></option></select></div>
+    <div class="full"><label for="fMsg"><span lang="pt-BR">Mensagem</span><span lang="en">Message</span></label><textarea id="fMsg" name="mensagem" required></textarea></div>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="send" type="submit"><span lang="pt-BR">Enviar mensagem</span><span lang="en">Send message</span></button>
+    <p class="status full" id="fStatus" role="status"></p>
+  </form>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* L({pt,en}) devolve os dois textos; o CSS mostra só o do idioma atual. Textos sem tradução passam direto. */
+const L=o=>typeof o==='string'?o:'<span lang="pt-BR">'+o.pt+'</span><span lang="en">'+o.en+'</span>';
+const lang=()=>document.documentElement.dataset.lang;
+
+/* Destaque simples: comentários de ABAP ("), Python (#) e SQL (--) em itálico. */
+const hl=(code,kind)=>code.split('\n').map(l=>{
+ const m=kind==='abap'?l.match(/^(.*?)(".*)$/):kind==='py'?l.match(/^(.*?)(#.*)$/):kind==='sql'?l.match(/^(.*?)(--.*)$/):kind==='cds'?l.match(/^(.*?)(\/\/.*)$/):null;
+ return m?esc(m[1])+'<span class="c">'+esc(m[2])+'</span>':esc(l);}).join('\n');
+
+const cases=[
+ {tags:['SAP SD','ABAP OO',{pt:'Em produção',en:'In production'}],
+  title:{pt:'Desconto comercial em pedidos divididos por centro',en:'Sales discount check on orders split by plant'},
+  summary:{pt:'A validação de desconto cancelava partes de pedidos que o SAP dividia por centro logístico.',en:'The discount check was cancelling parts of orders that SAP split by logistics plant.'},
+  metric:[{pt:'10 a 20 pedidos por dia',en:'10 to 20 orders a day'},{pt:'deixaram de precisar de conferência manual',en:'no longer need to be checked by hand'}],
+  body:[
+   [{pt:'Contexto',en:'Context'},{pt:'Cada representante recebe uma verba de desconto mensal, calculada pelo desempenho no mês anterior. Durante o processamento do pedido de venda, um método ABAP valida se o desconto respeita o limite liberado e, se não respeitar, cancela a ordem.',en:'Each sales rep gets a monthly discount budget based on the previous month\'s performance. While a sales order is processed, an ABAP method checks whether the discount stays within that limit and cancels the order if it does not.'}],
+   [{pt:'Problema',en:'Problem'},{pt:'Por questões logísticas, alguns pedidos eram divididos ao entrar no SAP, e cada parte recebia um número de pedido do cliente (<code>BSTNK</code>) diferente apenas nos dois últimos dígitos. O método validava cada parte isoladamente e cancelava partes indevidamente. Vendedores e clientes ligavam para o atendimento, e uma pessoa conferia esses pedidos de manhã e à tarde.',en:'For logistics reasons, some orders were split when they entered SAP, and each part got a customer reference (<code>BSTNK</code>) that differed only in its last two digits. The method checked each part on its own and wrongly cancelled some of them. Reps and customers called support, and one person checked these orders every morning and afternoon.'}],
+   [{pt:'Solução',en:'Solution'},[{pt:'A partir do <code>BSTNK</code>, o método monta a raiz do número e busca as demais partes não canceladas.',en:'From the <code>BSTNK</code>, the method builds the root of the number and finds the other parts that are not cancelled.'},{pt:'Uma parte só é considerada irmã com o mesmo cliente, data de criação, origem e formato de número, evitando falsos positivos.',en:'A part only counts as a sibling with the same customer, creation date, origin and number format, which avoids false matches.'},{pt:'Se alguma parte ainda está em processamento, a decisão é adiada para a última parte criada: o desconto é sempre avaliado sobre o pedido completo.',en:'If any part is still being processed, the decision waits for the last part created, so the discount is always checked against the whole order.'}]],
+   [{pt:'Trecho simplificado',en:'Simplified excerpt'},{code:'abap',label:'ABAP',src:{
+pt:`" Monta a raiz do número do pedido (sem o sufixo da divisão)
+LOOP AT lt_atual ASSIGNING FIELD-SYMBOL(<ls_atual>).
+  DATA(lv_len) = strlen( <ls_atual>-num_pedido ) - 2.
+  IF lv_len > 0.
+    APPEND VALUE #( sign = 'I' option = 'CP'
+                    low  = |{ <ls_atual>-num_pedido(lv_len) }*| ) TO lr_raiz.
+  ENDIF.
+ENDLOOP.
+
+" Busca as outras partes que não estão canceladas
+SELECT num_pedido, cliente, data_criacao, origem, status
+  FROM zt_pedidos_importados
+  WHERE num_pedido IN @lr_raiz
+    AND status <> @gc_cancelado
+  INTO TABLE @DATA(lt_irmaos).
+
+LOOP AT lt_irmaos ASSIGNING FIELD-SYMBOL(<ls_irmao>).
+  " Só é irmão quem tem o mesmo cliente, dia e origem
+  CHECK line_exists( lt_atual[ cliente      = <ls_irmao>-cliente
+                               data_criacao = <ls_irmao>-data_criacao
+                               origem       = <ls_irmao>-origem ] ).
+  " Parte ainda em processamento: a última parte decide
+  IF <ls_irmao>-status = gc_em_processamento.
+    RETURN.
+  ENDIF.
+  APPEND VALUE #( sign = 'I' option = 'EQ'
+                  low  = <ls_irmao>-num_pedido ) TO lr_pedido_completo.
+ENDLOOP.`,
+en:`" Build the root of the order number (without the split suffix)
+LOOP AT lt_current ASSIGNING FIELD-SYMBOL(<ls_current>).
+  DATA(lv_len) = strlen( <ls_current>-order_no ) - 2.
+  IF lv_len > 0.
+    APPEND VALUE #( sign = 'I' option = 'CP'
+                    low  = |{ <ls_current>-order_no(lv_len) }*| ) TO lr_root.
+  ENDIF.
+ENDLOOP.
+
+" Find the other parts that are not cancelled
+SELECT order_no, customer, created_on, origin, status
+  FROM zt_imported_orders
+  WHERE order_no IN @lr_root
+    AND status <> @gc_cancelled
+  INTO TABLE @DATA(lt_siblings).
+
+LOOP AT lt_siblings ASSIGNING FIELD-SYMBOL(<ls_sibling>).
+  " A sibling must share customer, day and origin
+  CHECK line_exists( lt_current[ customer   = <ls_sibling>-customer
+                                 created_on = <ls_sibling>-created_on
+                                 origin     = <ls_sibling>-origin ] ).
+  " Part still being processed: the last part decides
+  IF <ls_sibling>-status = gc_in_process.
+    RETURN.
+  ENDIF.
+  APPEND VALUE #( sign = 'I' option = 'EQ'
+                  low  = <ls_sibling>-order_no ) TO lr_full_order.
+ENDLOOP.`}}],
+   [{pt:'Resultado',en:'Result'},{pt:'O ajuste foi para produção e os cancelamentos indevidos pararam, eliminando a conferência manual e as ligações ao atendimento.',en:'The change went to production and the wrong cancellations stopped, ending the manual checks and the support calls.'}],
+   [{pt:'Tecnologias',en:'Technologies'},{pt:'ABAP OO, Open SQL (<code>FOR ALL ENTRIES</code>, ranges com padrão <code>CP</code>), expressões de tabela, SAP SD.',en:'ABAP OO, Open SQL (<code>FOR ALL ENTRIES</code>, ranges with <code>CP</code> patterns), table expressions, SAP SD.'}]]},
+ {tags:['SAP FI','Debug',{pt:'Causa raiz',en:'Root cause'}],
+  title:{pt:'Histórico de partidas sobrescrito ao trocar o banco',en:'Line item history overwritten when changing the house bank'},
+  summary:{pt:'Na FBL1N, alterar o banco empresa apagava o texto das partidas de fornecedor.',en:'In FBL1N, changing the house bank wiped the text of vendor line items.'},
+  metric:[{pt:'Causa raiz encontrada internamente',en:'Root cause found in-house'},{pt:'antes da análise da consultoria, que a confirmou',en:'before the consultancy\'s analysis, which confirmed it'}],
+  body:[
+   [{pt:'Sintoma',en:'Symptom'},{pt:'Sempre que o banco empresa de uma partida era alterado para um banco específico, o texto da partida (<code>SGTXT</code>) era substituído por uma descrição fixa de pagamento e o histórico se perdia.',en:'Whenever a line item\'s house bank was changed to one specific bank, the item text (<code>SGTXT</code>) was replaced by a fixed payment description and its history was lost.'}],
+   [{pt:'Investigação',en:'Investigation'},[{pt:'Um watchpoint no campo parava em rotinas de montagem da lista, mas as paradas vinham de <code>CLEAR</code> na estrutura inteira. Hipótese descartada.',en:'A watchpoint on the field stopped in list-building routines, but those stops came from a <code>CLEAR</code> on the whole structure. Hypothesis ruled out.'},{pt:'Watchpoint condicional pelo valor exato e varredura do código-fonte não mostraram nenhuma atribuição explícita.',en:'A conditional watchpoint on the exact value and a source code scan showed no explicit assignment.'},{pt:'Como o código não explicava o valor, o foco passou para a configuração do FI, onde estava uma regra de substituição (OBBH/GGB1).',en:'Since the code did not explain the value, the focus moved to FI configuration, where a substitution rule (OBBH/GGB1) was found.'}]],
+   [{pt:'Técnica e regra, de forma genérica',en:'Technique and rule, in generic form'},{code:'abap',label:{pt:'Debugger e configuração',en:'Debugger and configuration'},src:{
+pt:`" 1) Watchpoint condicional no ABAP Debugger
+"    Para só quando o valor fixo é gravado e mostra a pilha de chamadas
+Variável:  <estrutura>-SGTXT
+Condição:  <estrutura>-SGTXT = 'TEXTO FIXO DE PAGAMENTO'
+
+" 2) Pré-requisito da etapa de substituição (OBBH / GGB1), simplificado
+BSEG-HKONT = '<conta de fornecedores>'
+  AND BSEG-SHKZG = 'S'            " S = débito, H = crédito
+  AND BSEG-HBKID = '<banco empresa>'
+" Substituição: BSEG-SGTXT recebe a constante`,
+en:`" 1) Conditional watchpoint in the ABAP Debugger
+"    Stops only when the fixed value is written, with the call stack
+Variable:  <structure>-SGTXT
+Condition: <structure>-SGTXT = 'FIXED PAYMENT TEXT'
+
+" 2) Substitution step prerequisite (OBBH / GGB1), simplified
+BSEG-HKONT = '<vendor account>'
+  AND BSEG-SHKZG = 'S'            " S = debit, H = credit
+  AND BSEG-HBKID = '<house bank>'
+" Substitution: BSEG-SGTXT gets the constant`}}],
+   [{pt:'Causa raiz',en:'Root cause'},{pt:'A etapa de substituição era acionada por uma conta de fornecedores, lançamento a débito (<code>SHKZG = S</code>) e aquele banco empresa, e gravava uma constante no texto. Como a regra roda também na alteração do documento, bastava trocar o banco.',en:'The substitution step fired for a vendor account, a debit posting (<code>SHKZG = S</code>) and that house bank, and wrote a constant into the text. Because the rule also runs when a document is changed, switching the bank was enough to trigger it.'}],
+   [{pt:'Resultado',en:'Result'},{pt:'Com o diagnóstico confirmado, contabilidade e financeiro resolveram o caso internamente: a regra atendia ao processo de pagamentos, então a decisão cabia às áreas de negócio, não a uma alteração técnica isolada.',en:'With the diagnosis confirmed, the accounting and finance teams solved the case internally: the rule served the payment process, so the decision belonged to the business, not to an isolated technical change.'}],
+   [{pt:'Ferramentas',en:'Tools'},{pt:'ABAP Debugger (watchpoints condicionais, pilha de chamadas), busca em código-fonte, OBBH/GGB1, SAP FI-AP.',en:'ABAP Debugger (conditional watchpoints, call stack), source code search, OBBH/GGB1, SAP FI-AP.'}]]},
+ {tags:['CDS Views',{pt:'Data Warehouse',en:'Data warehouse'},'Power BI'],
+  title:{pt:'CDS de condições de pagamento com prazo médio',en:'Payment terms CDS view with average term'},
+  summary:{pt:'Uma camada de CDS Views que calcula o prazo médio de cada condição de pagamento, inclusive as parceladas, para o Data Warehouse.',en:'A stack of CDS views that computes the average term of every payment term, including instalment terms, for the data warehouse.'},
+  metric:[{pt:'Prazo médio para todas as condições',en:'Average term for every payment term'},{pt:'inclusive as parceladas, com a origem do cálculo rastreável',en:'including instalment terms, with a traceable source for each value'}],
+  body:[
+   [{pt:'Contexto',en:'Context'},{pt:'O Data Warehouse da empresa lê dados do SAP por CDS Views e os entrega ao Power BI. Faltava uma view de condições de pagamento com o prazo médio de cada condição, uma informação que não existe pronta no standard.',en:'The company\'s data warehouse reads SAP data through CDS views and feeds Power BI. It lacked a payment terms view with each term\'s average number of days, which the standard does not provide.'}],
+   [{pt:'Problema',en:'Problem'},{pt:'O prazo fica na tabela <code>T052</code> (<code>ZTAG1</code>). Nas condições de pagamento parcelado esse campo fica em branco: a condição aponta, na <code>T052S</code>, para outras condições, uma por parcela. Para essas, o prazo médio precisa ser a média dos prazos das parcelas.',en:'The term is stored in table <code>T052</code> (<code>ZTAG1</code>). For instalment terms this field is blank: in <code>T052S</code> the term points to other terms, one per instalment. For those, the average term has to be the mean of the instalments\' terms.'}],
+   [{pt:'Solução',en:'Solution'},[{pt:'Views em camadas, no padrão do modelo de dados virtual da SAP: uma para os dias da <code>T052</code>, uma para a média das parcelas da <code>T052S</code>, uma que decide qual prazo vale e uma de consumo.',en:'Layered views, following SAP\'s virtual data model: one for the <code>T052</code> days, one for the instalment average from <code>T052S</code>, one that decides which term applies, and one consumption view.'},{pt:'A view de consumo parte da mesma base da CDS standard de textos de condições e recebe o prazo médio por associação.',en:'The consumption view starts from the same base as the standard payment terms text view and gets the average term through an association.'},{pt:'Cada prazo vem com a sua origem (<code>T052</code> ou <code>T052S</code>), então qualquer número no Power BI pode ser conferido.',en:'Each value carries its source (<code>T052</code> or <code>T052S</code>), so any number in Power BI can be traced back.'},{pt:'Condições à vista, sem dias e sem parcelas, continuam com prazo zero em vez de ficarem nulas.',en:'Cash terms, with no days and no instalments, stay at zero instead of turning null.'}]],
+   [{pt:'Trechos simplificados',en:'Simplified excerpts'},[{code:'cds',label:{pt:'CDS · média das parcelas (T052S)',en:'CDS · instalment average (T052S)'},src:{
+pt:`define view ZI_PAYTERMS_PARCELAS
+  as select from t052s
+    inner join ZI_PAYTERMS_DIAS as _Dias
+      on t052s.ratzt = _Dias.PaymentTerms   // condição de cada parcela
+{
+  key t052s.zterm                          as PaymentTerms,
+      avg( _Dias.Dias as abap.dec(16,2) )  as PrazoMedioParcelas,
+      count( * )                           as QtdParcelas
+}
+group by t052s.zterm`,
+en:`define view ZI_PAYTERMS_PARCELAS
+  as select from t052s
+    inner join ZI_PAYTERMS_DIAS as _Dias
+      on t052s.ratzt = _Dias.PaymentTerms   // term of each instalment
+{
+  key t052s.zterm                          as PaymentTerms,
+      avg( _Dias.Dias as abap.dec(16,2) )  as PrazoMedioParcelas,
+      count( * )                           as QtdParcelas
+}
+group by t052s.zterm`}},{code:'cds',label:{pt:'CDS · qual prazo vale',en:'CDS · which term applies'},src:{
+pt:`define view ZI_PAYTERMS_PRAZOMEDIO
+  as select from ZI_PAYTERMS_DIAS as Base
+    left outer join ZI_PAYTERMS_PARCELAS as Parc
+      on Base.PaymentTerms = Parc.PaymentTerms
+{
+  key Base.PaymentTerms,
+      // sem dias próprios e com parcelas: média das parcelas
+      case when Base.Dias = 0 and Parc.PaymentTerms is not null
+           then Parc.PrazoMedioParcelas
+           else cast( Base.Dias as abap.dec(16,2) )
+      end as PrazoMedio,
+      // de onde veio o número, para conferir no BI
+      case when Base.Dias = 0 and Parc.PaymentTerms is not null
+           then 'T052S' else 'T052'
+      end as OrigemPrazo
+}`,
+en:`define view ZI_PAYTERMS_PRAZOMEDIO
+  as select from ZI_PAYTERMS_DIAS as Base
+    left outer join ZI_PAYTERMS_PARCELAS as Parc
+      on Base.PaymentTerms = Parc.PaymentTerms
+{
+  key Base.PaymentTerms,
+      // no own days but has instalments: use their average
+      case when Base.Dias = 0 and Parc.PaymentTerms is not null
+           then Parc.PrazoMedioParcelas
+           else cast( Base.Dias as abap.dec(16,2) )
+      end as PrazoMedio,
+      // where the number came from, to check it in BI
+      case when Base.Dias = 0 and Parc.PaymentTerms is not null
+           then 'T052S' else 'T052'
+      end as OrigemPrazo
+}`}}]],
+   [{pt:'Resultado',en:'Result'},{pt:'A view é lida pelo Data Warehouse e consumida em relatórios do Power BI, com o prazo médio de todas as condições de pagamento, parceladas ou não.',en:'The view is read by the data warehouse and used in Power BI reports, with the average term of every payment term, instalment or not.'}],
+   [{pt:'Tecnologias',en:'Technologies'},{pt:'ABAP CDS (associações, joins, agregações, <code>case</code>, table function com parâmetro de mandante), tabelas <code>T052</code>/<code>T052S</code>, Data Warehouse, Power BI.',en:'ABAP CDS (associations, joins, aggregations, <code>case</code>, table function with a client parameter), tables <code>T052</code>/<code>T052S</code>, data warehouse, Power BI.'}]]},
+ {tags:['ABAP','Node.js',{pt:'Integração',en:'Integration'}],
+  title:{pt:'Integração direta SAP → sistema de força de vendas',en:'Direct integration: SAP → sales force system'},
+  summary:{pt:'Substituí a etapa de arquivos por uma integração de ponta a ponta, com monitoramento dentro do SAP.',en:'I replaced the file step with an end-to-end integration, monitored from inside SAP.'},
+  metric:[{pt:'Nenhuma etapa manual',en:'No manual steps'},{pt:'tarde manual → 1 hora com script → envio automático',en:'manual afternoon → 1 hour with a script → automatic'}],
+  body:[
+   [{pt:'Contexto',en:'Context'},{pt:'As campanhas de desconto são cadastradas e validadas no SAP e precisam existir no banco do sistema de força de vendas, em cerca de sete tabelas. A replicação era manual e levava uma tarde. Primeiro criei uma ferramenta em Python, com transação única por lote e modo de simulação, que reduziu o trabalho para cerca de 1 hora, mas ainda dependia de exportar e importar arquivos.',en:'Discount campaigns are set up and validated in SAP and must also exist in the sales force system\'s database, across about seven tables. Copying them by hand took an afternoon. I first built a Python tool, with one transaction per batch and a dry-run mode, that cut this to about 1 hour, but it still relied on exporting and importing files.'}],
+   [{pt:'Objetivo',en:'Goal'},{pt:'Eliminar a exportação e importação de arquivos e fazer as campanhas chegarem ao sistema de vendas direto do SAP, com rastreabilidade de falhas.',en:'Remove the file export and import, and send campaigns from SAP straight to the sales system, with traceable failures.'}],
+   [{pt:'Solução',en:'Solution'},[{pt:'SAP (ABAP): monta a campanha em XML (<code>to_xml</code>) e chama a API em Node.js por HTTP, por job agendado ou por um botão de envio que também serve para reprocessar.',en:'SAP (ABAP): builds the campaign as XML (<code>to_xml</code>) and calls the Node.js API over HTTP, from a scheduled job or a send button that also handles reprocessing.'},{pt:'A chamada usa a camada de integração que já existia no SAP da empresa, em que o endereço da API fica configurado por interface numa tabela.',en:'The call uses the integration layer that already existed in the company\'s SAP, where the API address is configured per interface in a table.'},{pt:'API em Node.js: uma camada leve e genérica, que recebe o XML com o nome da stored procedure de destino e a executa no SQL Server.',en:'Node.js API: a thin, generic layer that receives the XML together with the name of the target stored procedure and runs it on SQL Server.'},{pt:'SQL Server: a stored procedure lê o XML e concentra a lógica de inserção ou atualização.',en:'SQL Server: the stored procedure reads the XML and holds the insert-or-update logic.'},{pt:'Monitoramento: cada envio gera um log com status no SAP, e o usuário pode reenviar pelo próprio sistema.',en:'Monitoring: each send writes a status log in SAP, and users can resend from there.'}]],
+   [{pt:'Trechos simplificados',en:'Simplified excerpts'},[{code:'abap',label:{pt:'ABAP · mesma montagem, nova saída',en:'ABAP · same assembly, new output'},src:{
+pt:`FORM f_enviar_campanha USING p_cod_combo TYPE zt_combo-cod_combo.
+  " 1. Monta as saídas com os MESMOS forms do antigo export para CSV:
+  "    as regras de negócio não foram reescritas, só a etapa final mudou
+  PERFORM f_resolve_modalidade USING p_cod_combo
+                               CHANGING lv_modalidade lt_permi_direto
+                                        lt_permi_grupo lt_permi_segmento.
+  PERFORM f_monta_cabecalho USING p_cod_combo lv_modalidade
+                            CHANGING ls_cabecalho.
+  PERFORM f_monta_clientes_vendedores USING p_cod_combo lt_permi_direto
+                                            lt_permi_grupo lt_permi_segmento
+                                      CHANGING lt_clientes lt_vendedores.
+  PERFORM f_monta_regra    USING p_cod_combo ls_cabecalho
+                           CHANGING lt_agrupamento lt_detalhe lv_grupo_seq.
+  PERFORM f_monta_desconto USING p_cod_combo lv_aplic_desc
+                           CHANGING lt_agrupamento lt_detalhe lv_grupo_seq.
+
+  " 2. Converte para a estrutura de envio (antes: gravava 5 CSVs)
+  PERFORM f_monta_estrutura_envio USING ls_cabecalho lt_clientes lt_vendedores
+                                        lt_agrupamento lt_detalhe
+                                  CHANGING ls_campanha.
+
+  " 3. Envia e devolve o erro, se houver
+  DATA(lo_afv) = NEW zcl_afv_campanha( ).
+  gv_erro = lo_afv->enviar( is_campanha = ls_campanha ).
+ENDFORM.`,
+en:`FORM f_send_campaign USING p_combo_id TYPE zt_combo-combo_id.
+  " 1. Build the output with the SAME forms used by the old CSV export:
+  "    business rules were not rewritten, only the last step changed
+  PERFORM f_resolve_modality USING p_combo_id
+                             CHANGING lv_modality lt_perm_direct
+                                      lt_perm_group lt_perm_segment.
+  PERFORM f_build_header USING p_combo_id lv_modality
+                         CHANGING ls_header.
+  PERFORM f_build_customers_reps USING p_combo_id lt_perm_direct
+                                       lt_perm_group lt_perm_segment
+                                 CHANGING lt_customers lt_reps.
+  PERFORM f_build_rule     USING p_combo_id ls_header
+                           CHANGING lt_groups lt_detail lv_group_seq.
+  PERFORM f_build_discount USING p_combo_id lv_apply_disc
+                           CHANGING lt_groups lt_detail lv_group_seq.
+
+  " 2. Convert to the outbound structure (before: wrote 5 CSV files)
+  PERFORM f_build_outbound USING ls_header lt_customers lt_reps
+                                 lt_groups lt_detail
+                           CHANGING ls_campaign.
+
+  " 3. Send it and return the error, if any
+  DATA(lo_afv) = NEW zcl_afv_campaign( ).
+  gv_error = lo_afv->send( is_campaign = ls_campaign ).
+ENDFORM.`}},{code:'abap',label:{pt:'ABAP · log de status do envio',en:'ABAP · send status log'},src:{
+pt:`" Uma linha por campanha. No sucesso grava tudo; no erro atualiza só a
+" última tentativa e PRESERVA a data do último envio bem-sucedido.
+GET TIME STAMP FIELD lv_agora.
+
+ls_status = VALUE #( cod_combo     = p_cod_combo
+                     ult_tentativa = lv_agora
+                     ult_status    = p_status
+                     ult_mensagem  = p_mensagem
+                     ult_usuario   = sy-uname
+                     ult_origem    = lv_origem ).  " J = job, T = tela
+
+IF p_status = gc_status_sucesso.
+  ls_status-ult_sucesso = lv_agora.
+  MODIFY zt_status_envio FROM ls_status.
+ELSE.
+  UPDATE zt_status_envio
+     SET ult_tentativa = @lv_agora,  ult_status  = @p_status,
+         ult_mensagem  = @p_mensagem, ult_usuario = @sy-uname,
+         ult_origem    = @lv_origem
+   WHERE cod_combo = @p_cod_combo.
+  IF sy-subrc <> 0.                  " primeira tentativa já falhou
+    INSERT zt_status_envio FROM ls_status.
+  ENDIF.
+ENDIF.`,
+en:`" One row per campaign. On success write everything; on error update only
+" the last attempt and KEEP the date of the last successful send.
+GET TIME STAMP FIELD lv_now.
+
+ls_status = VALUE #( combo_id     = p_combo_id
+                     last_attempt = lv_now
+                     last_status  = p_status
+                     last_message = p_message
+                     last_user    = sy-uname
+                     last_origin  = lv_origin ).  " J = job, T = screen
+
+IF p_status = gc_status_success.
+  ls_status-last_success = lv_now.
+  MODIFY zt_send_status FROM ls_status.
+ELSE.
+  UPDATE zt_send_status
+     SET last_attempt = @lv_now,     last_status = @p_status,
+         last_message = @p_message,  last_user   = @sy-uname,
+         last_origin  = @lv_origin
+   WHERE combo_id = @p_combo_id.
+  IF sy-subrc <> 0.                  " the very first attempt failed
+    INSERT zt_send_status FROM ls_status.
+  ENDIF.
+ENDIF.`}}]],
+   [{pt:'Resultado',en:'Result'},{pt:'O cadastro de campanhas no sistema de vendas deixou de exigir qualquer etapa manual.',en:'Setting up campaigns in the sales system no longer needs any manual step.'}],
+   [{pt:'Tecnologias',en:'Technologies'},{pt:'ABAP, XML (<code>to_xml</code>), HTTP, Node.js, SQL Server (stored procedures), jobs SAP.',en:'ABAP, XML (<code>to_xml</code>), HTTP, Node.js, SQL Server (stored procedures), SAP background jobs.'}]]}
+];
+const codes=[];
+const codeBlock=b=>{const i=codes.push(b)-1;
+ return '<div class="code"><div class="bar2"><span>'+L(b.label)+'</span><button type="button" class="cp" data-c="'+i+'">'+L({pt:'Copiar',en:'Copy'})+'</button></div>'+
+  '<pre lang="pt-BR"><code>'+hl(b.src.pt,b.code)+'</code></pre><pre lang="en"><code>'+hl(b.src.en,b.code)+'</code></pre></div>';};
+const part=([h,c])=>{
+ let inner;
+ if(Array.isArray(c)&&c.length&&c[0].code)inner=c.map(codeBlock).join('');
+ else if(c&&c.code)inner=codeBlock(c)+'<p class="hint">'+L({pt:'Nomes de tabelas e campos genéricos; a lógica é a do código original.',en:'Generic table and field names; the logic follows the original code.'})+'</p>';
+ else if(Array.isArray(c))inner='<ul>'+c.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul>';
+ else inner='<p>'+L(c)+'</p>';
+ return '<h4>'+L(h)+'</h4>'+inner;};
+const tagsHtml=t=>t.map((x,j)=>'<span'+(j===0?' class="m"':'')+'>'+L(x)+'</span>').join('');
+const metricHtml=m=>'<div class="metric"><b>'+L(m[0])+'</b>'+L(m[1])+'</div>';
+document.getElementById('caseGrid').innerHTML=cases.map((c,i)=>
+ '<article class="case"><div class="tags">'+tagsHtml(c.tags)+'</div><h3>'+L(c.title)+'</h3><p>'+L(c.summary)+'</p>'+metricHtml(c.metric)+
+ '<button type="button" class="read" data-i="'+i+'">'+L({pt:'Ler o estudo de caso →',en:'Read the case study →'})+'</button></article>').join('');
+
+const dlg=document.getElementById('caseDlg');let cur=0;
+const showCase=i=>{cur=i;const c=cases[i];codes.length=0;
+ document.getElementById('dlgTags').innerHTML=tagsHtml(c.tags);
+ document.getElementById('dlgTitle').innerHTML=L(c.title);
+ const b=document.getElementById('dlgBody');b.innerHTML=metricHtml(c.metric)+c.body.map(part).join('');b.scrollTop=0;
+ document.getElementById('dlgPrev').disabled=i===0;document.getElementById('dlgNext').disabled=i===cases.length-1;};
+/* Abertura e fechamento "FLIP": o painel cresce a partir do card e volta para dentro dele. */
+const calm=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof dlg.animate!=='function';
+const cards=()=>document.querySelectorAll('#caseGrid .case');
+const parts=()=>Array.from(dlg.children);
+const EASE='cubic-bezier(.2,.8,.2,1)';
+let busy=false,shown=-1;
+const fromCard=card=>{const a=card.getBoundingClientRect(),b=dlg.getBoundingClientRect();
+ return `translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`;};
+const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0;};
+const backdrop=(from,to,ms)=>{try{dlg.animate([{opacity:from},{opacity:to}],{duration:ms,pseudoElement:'::backdrop',fill:'forwards'});}catch(err){}};
+const openCase=i=>{
+ if(busy)return;showCase(i);
+ if(typeof dlg.showModal!=='function'){dlg.setAttribute('open','');return;}
+ if(!dlg.open)dlg.showModal();
+ const card=cards()[i];shown=i;
+ if(calm()||!card)return;
+ busy=true;card.classList.add('away');
+ dlg.style.transformOrigin='top left';
+ const a=dlg.animate([{transform:fromCard(card),borderRadius:'10px'},{transform:'none',borderRadius:'14px'}],{duration:460,easing:EASE});
+ parts().forEach(el=>el.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:460,easing:'ease-out'}));
+ backdrop(0,1,460);
+ a.onfinish=()=>{busy=false;};
+};
+const closeCase=()=>{
+ if(busy||!dlg.open)return;
+ const card=cards()[cur];
+ const done=()=>{dlg.close();cards().forEach(c=>c.classList.remove('away'));busy=false;};
+ if(calm()||!card||!inView(card)){
+  if(calm()){done();return;}
+  busy=true;cards().forEach(c=>c.classList.remove('away'));
+  dlg.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(16px) scale(.98)'}],{duration:220,easing:'ease-in'}).onfinish=done;
+  backdrop(1,0,220);return;}
+ busy=true;
+ /* se o leitor navegou para outro caso, o painel volta para o card desse caso */
+ cards().forEach(c=>c.classList.toggle('away',c===card));
+ dlg.style.transformOrigin='top left';
+ parts().forEach(el=>el.animate([{opacity:1},{opacity:0,offset:.35},{opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}));
+ backdrop(1,0,380);
+ dlg.animate([{transform:'none',borderRadius:'14px'},{transform:fromCard(card),borderRadius:'10px'}],{duration:380,easing:EASE,fill:'forwards'}).onfinish=()=>{
+  done();dlg.getAnimations({subtree:true}).forEach(x=>x.cancel());};
+};
+document.getElementById('caseGrid').addEventListener('click',e=>{
+ const card=e.target.closest('.case');if(!card)return;
+ const i=[...cards()].indexOf(card);if(i>=0)openCase(i);});
+document.getElementById('caseGrid').addEventListener('keydown',e=>{
+ if(e.target.classList.contains('case')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.querySelector('.read').click();}});
+document.getElementById('dlgClose').addEventListener('click',closeCase);
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeCase();});
+dlg.addEventListener('close',()=>{const c=cards()[cur];cards().forEach(x=>x.classList.remove('away'));if(c&&inView(c))c.querySelector('.read').focus({preventScroll:true});});
+document.getElementById('dlgPrev').addEventListener('click',()=>showCase(Math.max(0,cur-1)));
+document.getElementById('dlgNext').addEventListener('click',()=>showCase(Math.min(cases.length-1,cur+1)));
+dlg.addEventListener('click',async e=>{
+ if(e.target===dlg){closeCase();return;}
+ const cp=e.target.closest('.cp');if(!cp)return;
+ const b=codes[+cp.dataset.c];
+ try{await navigator.clipboard.writeText(b.src[lang()]);cp.innerHTML=L({pt:'Copiado ✓',en:'Copied ✓'});}
+ catch(err){cp.innerHTML=L({pt:'Não foi possível copiar',en:'Could not copy'});}
+ setTimeout(()=>{cp.innerHTML=L({pt:'Copiar',en:'Copy'});},1800);});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&cur<cases.length-1)showCase(cur+1);if(e.key==='ArrowLeft'&&cur>0)showCase(cur-1);});
+
+const svcs=[
+ {t:{pt:'Automação de planilhas e rotinas',en:'Spreadsheet and routine automation'},d:{pt:'Para quem repete o mesmo trabalho em Excel toda semana.',en:'For anyone repeating the same Excel work every week.'},
+  i:[{pt:'Leitura, limpeza e consolidação de planilhas',en:'Reading, cleaning and merging spreadsheets'},{pt:'Carga automática em banco de dados',en:'Automatic loads into a database'},{pt:'Consultas em lote a APIs públicas, como CNPJ',en:'Batch lookups in public APIs, such as company registries'}],
+  ex:{pt:'uma carga semanal que levava uma tarde passou a levar cerca de 1 hora.',en:'a weekly load that took an afternoon now takes about 1 hour.'}},
+ {t:{pt:'Integração de sistemas e APIs',en:'System and API integration'},d:{pt:'Para quando dois sistemas exigem que alguém copie dados de um para o outro.',en:'For when someone has to copy data from one system to another.'},
+  i:[{pt:'APIs em Node.js',en:'Node.js APIs'},{pt:'Banco SQL Server, com procedures e transações',en:'SQL Server databases, with procedures and transactions'},{pt:'Registro de falhas e reenvio',en:'Failure logs and resending'}],
+  ex:{pt:'envio automático de campanhas de um ERP para o sistema dos vendedores, sem etapa manual.',en:'automatic sending of campaigns from an ERP to the sales reps\' system, with no manual step.'}},
+ {t:{pt:'Apps Android em Flutter',en:'Android apps in Flutter'},d:{pt:'Para quem precisa de um app simples, bonito e com dados na nuvem.',en:'For anyone who needs a simple, good-looking app with cloud data.'},
+  i:[{pt:'Login e dados por usuário com Firebase',en:'Sign-in and per-user data with Firebase'},{pt:'Gráficos, mapas e localização',en:'Charts, maps and location'},{pt:'Recursos de IA integrados',en:'Built-in AI features'}],
+  ex:{pt:'app de finanças pessoais com conselheiro de IA, publicado como APK.',en:'a personal finance app with an AI advisor, released as an APK.'}}
+];
+document.getElementById('svcGrid').innerHTML=svcs.map(s=>'<article class="sv"><h3>'+L(s.t)+'</h3><p>'+L(s.d)+'</p><ul>'+s.i.map(x=>'<li>'+L(x)+'</li>').join('')+
+ '</ul><div class="ex"><b>'+L({pt:'Exemplo real:',en:'Real example:'})+'</b> '+L(s.ex)+'</div></article>').join('');
+
+const steps=[
+ [{pt:'Entendo o problema',en:'I understand the problem'},{pt:'Uma conversa para entender a tarefa, os dados e o resultado esperado.',en:'A conversation about the task, the data and the expected result.'}],
+ [{pt:'Proposta clara',en:'A clear proposal'},{pt:'Escopo, prazo e valor por escrito, antes de começar.',en:'Scope, timeline and price in writing, before I start.'}],
+ [{pt:'Entregas em etapas',en:'Delivery in stages'},{pt:'Você acompanha e testa versões parciais, com espaço para ajustes.',en:'You follow along and test partial versions, with room for changes.'}],
+ [{pt:'Entrega completa',en:'Full handover'},{pt:'Projeto funcionando, código-fonte e instruções de uso.',en:'A working project, source code and usage instructions.'}]
+];
+document.getElementById('stepList').innerHTML=steps.map(([t,d])=>'<li><b>'+L(t)+'</b><span>'+L(d)+'</span></li>').join('');
+
+const gh='https://github.com/Lfelix05/';
+const projs=[
+ {kind:{pt:'Flutter · Firebase · IA',en:'Flutter · Firebase · AI'},title:'KashSense',text:{pt:'App Android de finanças pessoais com um conselheiro de IA que responde com base nas transações, no saldo e no orçamento do usuário.',en:'An Android personal finance app with an AI advisor that answers based on the user\'s transactions, balance and budget.'},
+  items:[{pt:'Firebase Authentication e Firestore, com regras que isolam os dados de cada usuário',en:'Firebase Authentication and Firestore, with rules that isolate each user\'s data'},{pt:'Chat com Google Gemini usando os últimos 60 dias de transações',en:'Google Gemini chat using the last 60 days of transactions'},{pt:'Gráficos, orçamento mensal e tema claro/escuro',en:'Charts, a monthly budget and light/dark themes'}],
+  links:[[{pt:'Código',en:'Code'},gh+'kashsense'],[{pt:'Baixar APK',en:'Download APK'},gh+'kashsense/releases/latest']]},
+ {kind:{pt:'Python · FastAPI · Testes',en:'Python · FastAPI · Testing'},title:{pt:'API de agendamento com testes automatizados',en:'Booking API with automated tests'},text:{pt:'API de agendamento de serviços para um salão, com página web e testes em três camadas. Trabalho da disciplina Qualidade e Teste de Software.',en:'A service booking API for a salon, with a web page and tests in three layers. Built for the Software Quality and Testing course.'},
+  items:[{pt:'FastAPI e SQLAlchemy, com 11 regras de negócio isoladas em funções puras',en:'FastAPI and SQLAlchemy, with 11 business rules isolated as pure functions'},{pt:'Testes unitários, de API e de ponta a ponta no navegador (pytest e Playwright)',en:'Unit, API and end-to-end browser tests (pytest and Playwright)'},{pt:'GitHub Actions roda tudo a cada push e exige no mínimo 85% de cobertura',en:'GitHub Actions runs everything on each push and requires at least 85% coverage'}],
+  links:[[{pt:'Código',en:'Code'},gh+'Agendamento-Python']]},
+ {kind:'Python · API',title:{pt:'Consulta de regime tributário',en:'Tax regime lookup'},text:{pt:'Script que lê uma planilha de clientes e consulta, CNPJ a CNPJ, se cada um é optante pelo Simples Nacional, usando dados públicos da Receita Federal.',en:'A script that reads a customer spreadsheet and checks, one company ID at a time, whether each is under Brazil\'s simplified tax regime (Simples Nacional), using public federal revenue data.'},
+  items:[{pt:'Pandas e OpenPyXL para ler e gravar a planilha',en:'Pandas and OpenPyXL to read and write the spreadsheet'},{pt:'Consulta à BrasilAPI com tratamento de timeout e de CNPJ inválido',en:'BrasilAPI lookups with timeout and invalid-ID handling'},{pt:'Preserva o CNPJ como texto, sem perder zeros à esquerda',en:'Keeps company IDs as text, so leading zeros survive'}],
+  links:[[{pt:'Código',en:'Code'},gh+'Consulta-Simples-Nacional']]},
+ {kind:{pt:'Flutter · Geolocalização',en:'Flutter · Geolocation'},title:'OnRolê',text:{pt:'App que une geolocalização e rede social para mostrar os locais mais movimentados da cidade em tempo real. Trabalho de conclusão de curso em Sistemas de Informação.',en:'An app that combines geolocation and social networking to show the busiest places in town in real time. My final project for the Information Systems degree.'},
+  items:[{pt:'Mapa de calor em tempo real com a lotação de cada local',en:'Real-time heat map with how busy each place is'},{pt:'Check-in automático por geocerca via GPS',en:'Automatic geofence check-in via GPS'},{pt:'Feed e stories com Firebase, documentado em artigo científico',en:'Feed and stories on Firebase, documented in a research paper'}],
+  links:[[{pt:'Código',en:'Code'},gh+'OnRole']]}
+];
+const ghIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>';
+document.getElementById('projGrid').innerHTML=projs.map(p=>{const repo=p.links[0][1];
+ return '<article class="card"><div class="kind">'+L(p.kind)+'</div><h3><a href="'+esc(repo)+'">'+L(p.title)+'</a></h3><p>'+L(p.text)+'</p><ul>'+
+ p.items.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul><div class="links2">'+
+ p.links.map(([t,u],k)=>'<a href="'+esc(u)+'"'+(k===0?' class="gh">'+ghIcon:'>')+L(k===0?{pt:'Ver no GitHub',en:'View on GitHub'}:t)+' →</a>').join('')+'</div></article>';}).join('');
+
+const stack=[
+ ['SAP',[{pt:'ABAP e ABAP OO',en:'ABAP and ABAP OO'},'CDS Views',{pt:'OData (SAP Gateway)',en:'OData (SAP Gateway)'},'SAP SD',{pt:'SAP FI (contas a pagar)',en:'SAP FI (accounts payable)'},{pt:'Debugger e análise de standard',en:'Debugger and standard code analysis'},{pt:'Jobs e integrações HTTP',en:'Background jobs and HTTP integrations'}]],
+ [{pt:'Dados',en:'Data'},['SQL Server','Stored procedures','Open SQL',{pt:'Transações e consistência',en:'Transactions and consistency'}]],
+ [{pt:'Back-end e automação',en:'Back end and automation'},['Node.js','Python',{pt:'Pandas e Pyodbc',en:'Pandas and Pyodbc'},{pt:'APIs REST e JSON',en:'REST APIs and JSON'}]],
+ [{pt:'Também trabalho com',en:'Also'},[{pt:'Flutter e Dart',en:'Flutter and Dart'},'Firebase','Git e GitHub']]
+];
+const colsHtml=list=>list.map(([h,l])=>'<div><h3>'+L(h)+'</h3><ul>'+l.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul></div>').join('');
+document.getElementById('stackCols').innerHTML=colsHtml(stack);
+/* Aba Mobile: levantado dos repositórios públicos (pubspec.yaml, requirements.txt, workflows). */
+const stackMob=[
+ ['Mobile',[{pt:'Flutter e Dart',en:'Flutter and Dart'},{pt:'Provider (gerenciamento de estado)',en:'Provider (state management)'},{pt:'Apps em português e inglês (intl)',en:'Portuguese and English apps (intl)'},{pt:'Notificações locais e tarefas em segundo plano',en:'Local notifications and background tasks'},{pt:'Câmera, galeria e vídeo',en:'Camera, gallery and video'}]],
+ [{pt:'Nuvem e dados',en:'Cloud and data'},['Firebase Authentication',{pt:'Cloud Firestore e regras de segurança',en:'Cloud Firestore and security rules'},{pt:'SQLite local (sqflite)',en:'Local SQLite (sqflite)'},{pt:'API do Google Gemini',en:'Google Gemini API'},'SQL Server']],
+ [{pt:'Mapas e visualização',en:'Maps and charts'},[{pt:'GPS e geocercas (Geolocator)',en:'GPS and geofencing (Geolocator)'},{pt:'Mapas com OpenStreetMap (flutter_map)',en:'OpenStreetMap maps (flutter_map)'},{pt:'Mapa de calor',en:'Heat maps'},{pt:'Gráficos (fl_chart)',en:'Charts (fl_chart)'}]],
+ [{pt:'Python, APIs e testes',en:'Python, APIs and testing'},[{pt:'Python, Pandas e OpenPyXL',en:'Python, Pandas and OpenPyXL'},{pt:'FastAPI, Flask e SQLAlchemy',en:'FastAPI, Flask and SQLAlchemy'},'Node.js',{pt:'pytest e Playwright',en:'pytest and Playwright'},{pt:'Git, GitHub e GitHub Actions',en:'Git, GitHub and GitHub Actions'}]]
+];
+document.getElementById('stackMob').innerHTML=colsHtml(stackMob);
+
+const learn=[
+ ['RAP',{pt:'ABAP RESTful Application Programming Model: o modelo atual para criar aplicações e APIs transacionais no S/4HANA, construído sobre CDS.',en:'The ABAP RESTful Application Programming Model: the current way to build transactional apps and APIs on S/4HANA, built on top of CDS.'}],
+ ['ABAP Cloud',{pt:'Desenvolvimento com APIs liberadas e extensões sem modificar o standard (clean core), base da certificação.',en:'Development with released APIs and extensions that leave the standard untouched (clean core), the basis of the certification.'}]
+];
+document.getElementById('learnGrid').innerHTML=learn.map(([t,d])=>'<article class="lc"><span class="st">'+L({pt:'Em estudo',en:'In progress'})+'</span><h3>'+L(t)+'</h3><p>'+L(d)+'</p></article>').join('');
+
+/* Abas por área */
+const setMode=m=>{document.body.dataset.mode=m;
+ document.getElementById('bSap').setAttribute('aria-pressed',m==='sap');
+ document.getElementById('bMob').setAttribute('aria-pressed',m==='mob');};
+const fromHash=()=>{const h=location.hash.slice(1);
+ if(['mobile','servicos','projetos','processo','stack-mobile'].includes(h))setMode('mob');
+ else if(['abap-sap','casos','stack','estudos'].includes(h))setMode('sap');};
+const pick=(m,h)=>{setMode(m);history.replaceState(null,'','#'+h);document.querySelector('.who').scrollIntoView({block:'start'});};
+document.getElementById('bSap').addEventListener('click',()=>pick('sap','abap-sap'));
+document.getElementById('bMob').addEventListener('click',()=>pick('mob','mobile'));
+window.addEventListener('hashchange',fromHash);fromHash();
+const ind=document.querySelector('.seg .ind');
+const moveInd=()=>{const b=document.querySelector('.seg button[aria-pressed=true]');if(b){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';}};
+const modeObs=new MutationObserver(()=>{moveInd();syncAssunto();});
+modeObs.observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+const indRO=new ResizeObserver(moveInd);indRO.observe(document.querySelector('.seg'));
+
+/* Formulário de contato */
+const sel=document.getElementById('fAssunto');
+const opts={pt:['Oportunidade de vaga','Projeto freelance','Outro assunto'],en:['Job opportunity','Freelance project','Something else']};
+const msgs={
+ pt:{fill:'Preencha nome, um e-mail válido e a mensagem.',off:'O envio de mensagens ainda não está ativo nesta versão do site. Enquanto isso, fale comigo pelo LinkedIn.',sending:'Enviando…',ok:'Mensagem enviada. Obrigado! Respondo em breve.',err:'Não foi possível enviar agora. Tente de novo ou fale comigo pelo LinkedIn.'},
+ en:{fill:'Please fill in your name, a valid email and the message.',off:'Messaging is not active on this version of the site yet. Meanwhile, reach me on LinkedIn.',sending:'Sending…',ok:'Message sent. Thank you! I will reply soon.',err:'The message could not be sent. Please try again or reach me on LinkedIn.'}};
+const syncAssunto=()=>{sel.selectedIndex=document.body.dataset.mode==='mob'?1:0;};
+/* Endereço do serviço de formulário (Formspree). Enquanto estiver vazio, o formulário avisa que o envio não está ativo. */
+const FORM_ENDPOINT='';
+const form=document.getElementById('cform'),st=document.getElementById('fStatus');
+const say=(k,c)=>{st.textContent=msgs[lang()][k];st.className='status full '+(c||'');};
+form.addEventListener('submit',async e=>{e.preventDefault();
+ const nome=form.nome.value.trim(),email=form.email.value.trim(),msg=form.mensagem.value.trim();
+ if(!nome||!msg||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('fill','err');return;}
+ if(!FORM_ENDPOINT){say('off','err');return;}
+ const btn=form.querySelector('.send');btn.disabled=true;say('sending');
+ try{const fd=new FormData(form);fd.set('assunto',sel.options[sel.selectedIndex].text);fd.set('idioma',lang());
+  const r=await fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  if(r.ok){form.reset();syncAssunto();say('ok','ok');}else say('err','err');}
+ catch(err){say('err','err');}
+ finally{btn.disabled=false;}});
+
+/* Idioma */
+const titles={pt:'Lucas Félix · Portfólio',en:'Lucas Félix · Portfolio'};
+const setLang=l=>{const r=document.documentElement;r.dataset.lang=l;r.lang=l==='en'?'en':'pt-BR';document.title=titles[l];
+ document.getElementById('lPt').setAttribute('aria-pressed',l==='pt');document.getElementById('lEn').setAttribute('aria-pressed',l==='en');
+ const i=sel.selectedIndex;opts[l].forEach((t,k)=>{sel.options[k].text=t;});sel.selectedIndex=i<0?0:i;
+ if(st.textContent)st.textContent='';
+ try{localStorage.setItem('lang',l);}catch(err){}
+ requestAnimationFrame(moveInd);};
+document.getElementById('lPt').addEventListener('click',()=>setLang('pt'));
+document.getElementById('lEn').addEventListener('click',()=>setLang('en'));
+let start='pt';
+try{const saved=localStorage.getItem('lang');if(saved==='pt'||saved==='en')start=saved;else if(!/^pt/i.test(navigator.language||'pt'))start='en';}catch(err){}
+setLang(start);syncAssunto();moveInd();
+}
+</script>
+</body>
+</html>
