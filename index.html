@@ -6,6 +6,7 @@
 <title>Lucas Félix · Portfólio</title>
 <meta name="claude:search" content="Portfólio bilíngue (português e inglês) de um desenvolvedor ABAP SAP. Abre com um cabeçalho sobre a pessoa e botão de currículo; um seletor troca entre trabalhos de ABAP SAP (estudos de caso com trechos de código, stack com CDS e OData, e estudos em andamento) e de mobile e automação (serviços, projetos e processo), com formulário de contato. Parece um site de portfólio de desenvolvedor.">
 <meta name="description" content="Lucas Lemes Félix: desenvolvedor ABAP SAP (SD e FI) com integrações em Node.js, automações em Python e apps em Flutter. Estudos de caso, projetos e contato.">
+<meta name="theme-color" content="#0a2c52">
 <!-- Prévia do link ao compartilhar (LinkedIn, WhatsApp). og:image e og:url precisam do endereço completo onde o site estiver publicado. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lfelix">
@@ -21,24 +22,46 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230a2c52'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ELF%3C/text%3E%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23c1121f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<!-- Marca a página como "com JS" antes de pintar: só então os elementos começam ocultos para a animação de entrada. -->
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE: sóbrio e técnico, como uma especificação bem escrita.
-   IDEA: a página se comporta como uma prancha técnica de integração de sistemas.
+   IDEA: a página se comporta como uma prancha técnica de integração de sistemas (blueprint):
+         grade de engenharia, marcas de corte, anotações em mono e dados correndo entre os nós.
    PICTURE: o fluxo SAP → HTTP → Node → SQL Server → app de vendas; na aba mobile, barras de antes e depois.
-   COLOUR and TYPE: ABAP SAP escuro, mobile claro, cabeçalho azul-prússia com carmim; Literata, mono só em código.
+   COLOUR and TYPE: ABAP SAP escuro, mobile claro; cabeçalho e contato azul-prússia com carmim.
+                    Literata para a voz (títulos e texto); JetBrains Mono para código e anotações técnicas.
    LAYOUT: cabeçalho sobre mim, abas, figura grande, fichas de casos, grade de projetos, contato com formulário. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#4d5462,#a3abb8);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f4f6f9,#161a22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb3f0)}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfcfd,#0b0f16);--ink:light-dark(#0d1420,#e9edf4);--mute:light-dark(#4c5667,#9aa5b6);--line:light-dark(#dde3eb,#232c3b);
+ --soft:light-dark(#f1f4f8,#10151f);--card:light-dark(#ffffff,#131a26);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb3f0);
+ --navy:#0a2c52;--navy-d:#081f3b;--prussia:#0b4f8a;--carmine:#c1121f;
+ --serif:Literata,Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ --r:16px;--ease:cubic-bezier(.2,.8,.2,1);--max:1200px;--pad:max(5vw,20px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
-p{margin:0 0 .8em;max-width:68ch}a{color:var(--blue)}
-code,pre{font:500 .86em "JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere}pre{overflow-x:auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-weight:600;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.028em}h3{font-size:22px}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--red)}
+p{margin:0 0 .8em;max-width:68ch;text-wrap:pretty}a{color:var(--blue);text-underline-offset:.2em}
+code,pre{font:500 .86em var(--mono)}code{overflow-wrap:anywhere}pre{overflow-x:auto}
+p code,li code{padding:.08em .38em;border-radius:5px;background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--ink)}
+::selection{background:color-mix(in srgb,var(--red) 35%,transparent)}
+svg{flex:none}
+.band{position:relative;padding:clamp(64px,9vw,120px) var(--pad)}.wrap{max-width:var(--max);margin:0 auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-80px;z-index:60;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+/* Anotação técnica: o "rótulo de prancha" que abre cada seção. */
+.kick{display:inline-flex;align-items:center;gap:12px;font:500 12.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.kick::before{content:"";width:26px;height:1.5px;background:currentColor;flex:none}
+.kick b{font-weight:600;color:var(--mute)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 48px;margin-bottom:clamp(36px,4.5vw,60px)}
+.head p{color:var(--mute);margin:0;max-width:48ch;font-size:17.5px}
+.arr{display:inline-block;transition:transform .3s var(--ease)}
 /* Idioma: cada texto existe em PT e EN; só o do idioma atual aparece. */
 :root[data-lang=pt] body [lang=en],:root[data-lang=en] body [lang=pt-BR]{display:none!important}
 /* Cada aba tem a sua paleta: ABAP SAP escura, Mobile clara. @property permite animar a troca. */
@@ -47,32 +70,57 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @property --mute{syntax:"<color>";inherits:true;initial-value:#4d5462}
 @property --line{syntax:"<color>";inherits:true;initial-value:#d9dde4}
 @property --soft{syntax:"<color>";inherits:true;initial-value:#f4f6f9}
+@property --card{syntax:"<color>";inherits:true;initial-value:#fff}
 @property --red{syntax:"<color>";inherits:true;initial-value:#c1121f}
 @property --blue{syntax:"<color>";inherits:true;initial-value:#0b4f8a}
-body{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--line .7s ease,--soft .7s ease,--red .7s ease,--blue .7s ease}
-body[data-mode=sap]{color-scheme:dark;--bg:#0f1217;--ink:#e8ebf1;--mute:#a3abb8;--line:#2a303b;--soft:#161a22;--red:#ff5a63;--blue:#6fb3f0}
-body[data-mode=mob]{color-scheme:light;--bg:#ffffff;--ink:#10131a;--mute:#4d5462;--line:#d9dde4;--soft:#f4f6f9;--red:#c1121f;--blue:#0b4f8a}
+body{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--line .7s ease,--soft .7s ease,--card .7s ease,--red .7s ease,--blue .7s ease}
+body[data-mode=sap]{color-scheme:dark;--bg:#0b0f16;--ink:#e9edf4;--mute:#9aa5b6;--line:#232c3b;--soft:#10151f;--card:#131a26;--red:#ff5a63;--blue:#6fb3f0}
+body[data-mode=mob]{color-scheme:light;--bg:#fbfcfd;--ink:#0d1420;--mute:#4c5667;--line:#dde3eb;--soft:#f1f4f8;--card:#ffffff;--red:#c1121f;--blue:#0b4f8a}
 body[data-mode=sap] [data-for=mob],body[data-mode=mob] [data-for=sap]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Entrada suave ao rolar: só com JS (classe .js no <html>), para o conteúdo nunca ficar invisível sem ele. */
+@keyframes rv{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .rv{opacity:0}.js .rv.in{animation:rv .9s var(--ease) var(--d,0s) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1!important}}
 </style>
 </head>
 <body data-mode="sap">
+<a class="skip" href="#conteudo"><span lang="pt-BR">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
-.top .brand{font-size:18px;font-weight:700;margin-right:auto;color:var(--ink);text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-.top nav a{color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.top nav a:hover{color:var(--red)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
-.lang button{font:600 13px Literata,Georgia,serif;min-width:44px;min-height:36px;border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer}
+.top{position:sticky;top:0;z-index:20;padding:0 var(--pad);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:10px 28px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand .mk{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;font:700 15px/1 var(--serif);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.brand .mk::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:2.5px;border-radius:2px;background:var(--carmine)}
+.top nav{display:flex;gap:4px 26px}
+.top nav a{position:relative;color:var(--mute);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.top nav a:hover,.top nav a[aria-current=true]{color:var(--ink)}
+.top nav a:hover::after,.top nav a[aria-current=true]::after{transform:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.lang button{font:600 12.5px var(--mono);letter-spacing:.06em;min-width:44px;min-height:36px;border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer;transition:background-color .25s,color .25s}
+.lang button:hover{color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:600px){.top nav{gap:0 14px}.top nav a{font-size:14px}}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;place-items:center}
+.menu i{display:block;width:18px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.menu i+i{margin-top:5px}
+.top.open .menu i:first-child{transform:translateY(3.25px) rotate(45deg)}.top.open .menu i+i{transform:translateY(-3.25px) rotate(-45deg)}
+/* Barra de leitura: mostra quanto da página já foi percorrido. */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--red));transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:900px){
+ .menu{display:inline-grid}
+ .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px var(--pad) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(0,0,0,.45)}
+ .top.open nav{display:flex;animation:drop .3s var(--ease)}
+ .top nav a{font-size:18px;min-height:52px;border-bottom:1px solid var(--line)}
+ .top nav a:last-child{border-bottom:0}
+ .top nav a::after{display:none}
+ .top nav a[aria-current=true]{color:var(--red)}
+}
 </style>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#sobre">Lfelix</a>
-  <nav aria-label="Seções">
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#sobre"><span class="mk" aria-hidden="true">LF</span>Lfelix</a>
+  <nav id="mainNav" aria-label="Seções">
     <a href="#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a>
     <a data-for="sap" href="#casos"><span lang="pt-BR">Casos SAP</span><span lang="en">SAP cases</span></a>
     <a data-for="sap" href="#estudos"><span lang="pt-BR">Estudando</span><span lang="en">Learning</span></a>
@@ -84,124 +132,184 @@ body[data-mode=sap] [data-for=mob],body[data-mode=mob] [data-for=sap]{display:no
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" id="lPt" aria-pressed="true">PT</button><button type="button" id="lEn" aria-pressed="false">EN</button>
   </div>
-</div></header>
+  <button class="menu" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span><i></i><i></i></span></button>
+</div><span class="prog" aria-hidden="true"></span></header>
 
 <style>
-.me{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(28px,3.5vw,44px);background:linear-gradient(120deg,#081f3b 0%,#0b4f8a 22%,#0a2c52 42%,#0e5a7a 62%,#0a2c52 80%,#081f3b 100%);background-size:300% 300%;animation:meflow 22s ease-in-out infinite alternate;position:relative;overflow:hidden;color:#f3f6fb;--mute:#c4d3e6;--line:rgba(255,255,255,.28);--bg:#0a2c52;--red:#ff7a82;--blue:#ffffff;border-bottom:4px solid #c1121f}
+.me{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,8vw,112px) var(--pad) clamp(56px,7vw,96px);color:#f3f6fb;
+ background:linear-gradient(120deg,#081f3b 0%,#0b4f8a 22%,#0a2c52 42%,#0e5a7a 62%,#0a2c52 80%,#081f3b 100%);background-size:300% 300%;animation:meflow 22s ease-in-out infinite alternate;
+ --ink:#f3f6fb;--mute:#c4d3e6;--line:rgba(255,255,255,.2);--bg:#0a2c52;--red:#ff7a82;--blue:#ffffff}
 /* Gradiente animado: o fundo é 3x maior que o cabeçalho e desliza devagar. Um brilho carmim difuso passeia por cima. */
 @keyframes meflow{0%{background-position:0% 30%}50%{background-position:100% 70%}100%{background-position:40% 100%}}
-.me::before{content:"";position:absolute;width:60vmax;height:60vmax;left:-20vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(193,18,31,.22),transparent 65%);animation:meglow 26s ease-in-out infinite alternate;pointer-events:none}
+.me::before{content:"";position:absolute;z-index:-1;width:60vmax;height:60vmax;left:-20vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(193,18,31,.26),transparent 65%);animation:meglow 26s ease-in-out infinite alternate;pointer-events:none}
 @keyframes meglow{to{transform:translate(70vw,25vmax)}}
-.me .wrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
-.mono{width:clamp(112px,13vw,168px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#f3f6fb 0%,#d7e2ef 100%);box-shadow:6px 6px 0 #c1121f}
-.mono img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.me h1{font-size:clamp(34px,4.6vw,50px);margin-bottom:8px}
-.me .sub{color:var(--red);font-weight:600;margin-bottom:12px}
-.me p{color:var(--mute);font-size:16.5px}
-.me .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
-.me .links a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;color:#fff;border:1.5px solid rgba(255,255,255,.45);transition:background-color .2s,border-color .2s,box-shadow .2s}
-.me .links a:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+/* Grade de prancha técnica, que some nas bordas. */
+.me::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 70% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 80% 90% at 70% 40%,#000 25%,transparent 80%)}
+.me .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);grid-template-areas:"txt pic" "txt tl";column-gap:clamp(32px,6vw,96px);row-gap:28px;align-items:center}
+.me-txt{grid-area:txt}
+.avail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 14px 7px 12px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font:500 12.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#dce6f3;margin-bottom:clamp(22px,3vw,34px)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 2.2s ease-out infinite}
+.avail .sep{opacity:.45}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}80%,100%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
+.me h1{font-size:clamp(46px,7.6vw,104px);line-height:.95;letter-spacing:-.04em;margin-bottom:22px;font-weight:600}
+.me h1 em{color:#ff8a91}
+.me .sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font:500 14px/1.4 var(--mono);letter-spacing:.03em;color:#fff;margin-bottom:22px}
+.me .sub>span{display:contents}
+.me .sub i{font-style:normal;color:var(--red)}
+.me p{color:var(--mute);font-size:17.5px;max-width:60ch}
+.me .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.me .links a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.04);transition:background-color .25s,border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.me .links a:hover{border-color:#fff;background:rgba(255,255,255,.12);transform:translateY(-2px)}
 .me .links a.cv{background:#f3f6fb;color:#0a2c52;border-color:#f3f6fb}
-.me .links a.cv:hover{background:#fff;box-shadow:3px 3px 0 #c1121f}
-.me .links svg{width:18px;height:18px;flex:none;fill:currentColor}
-@media(max-width:600px){.me .links a{flex:1 1 auto;justify-content:center}}
-.time{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
-.time li{position:relative;padding:0 0 16px 22px}
-.time li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
-.time b{display:block;font-size:16px}.time span{font-size:14.5px;color:var(--mute)}
-@media(max-width:960px){.me .wrap{grid-template-columns:auto minmax(0,1fr)}.time{grid-column:1/-1}}
-@media(max-width:600px){.me .wrap{grid-template-columns:minmax(0,1fr)}}
+.me .links a.cv:hover{background:#fff;box-shadow:4px 4px 0 #c1121f}
+.me .links svg{width:18px;height:18px;fill:currentColor}
+/* Foto: o círculo com a sombra carmim deslocada, agora com uma órbita tracejada de desenho técnico. */
+.pic{grid-area:pic;justify-self:center;position:relative;width:clamp(150px,17vw,220px);aspect-ratio:1}
+.pic::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(255,255,255,.35);animation:orbit 40s linear infinite}
+.pic::after{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle at 50% 0,#ff7a82 0 4px,rgba(255,122,130,.35) 5px,transparent 9px);animation:orbit 18s linear infinite;pointer-events:none}
+@keyframes orbit{to{transform:rotate(1turn)}}
+.mono{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#f3f6fb 0%,#d7e2ef 100%);box-shadow:8px 8px 0 #c1121f}
+.mono img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.tl{grid-area:tl;align-self:start;background:rgba(6,20,40,.35);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:22px 24px 8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tl-h{display:flex;justify-content:space-between;align-items:center;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9fb6d3;padding-bottom:16px;margin-bottom:18px;border-bottom:1px dashed rgba(255,255,255,.2)}
+.time{list-style:none;padding:0;margin:0 0 0 6px;border-left:1.5px solid rgba(255,255,255,.22)}
+.time li{position:relative;padding:0 0 18px 22px}
+.time li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#0a2c52;border:2px solid var(--red)}
+.time li:first-child::before{background:var(--red);box-shadow:0 0 0 4px rgba(255,122,130,.22)}
+.time b{display:block;font-size:16px;line-height:1.35;color:#fff}.time span{font-size:14.5px;color:var(--mute)}
+@media(max-width:960px){.me .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic pic" "txt txt" "tl tl"}.pic{justify-self:start;width:132px;margin:16px 0 0 16px}}
+@media(max-width:600px){.me .links a{flex:1 1 auto;justify-content:center}.me .links a.cv{flex-basis:100%}.avail{border-radius:14px}.avail .sep{display:none}.avail>span:last-child{flex-basis:100%;padding-left:18px}}
 </style>
-<section class="me" id="sobre"><div class="wrap">
-  <div class="mono"><img src="foto-lucas.webp" alt="Foto de Lucas Lemes Félix" width="480" height="480"></div>
-  <div>
-    <h1>Lucas Lemes Félix</h1>
-    <div class="sub"><span lang="pt-BR">Desenvolvedor ABAP SAP · Apps em Flutter · Automação em Python</span><span lang="en">SAP ABAP Developer · Flutter apps · Python automation</span></div>
+<main id="conteudo">
+<section class="me" id="sobre" aria-labelledby="meName"><div class="wrap">
+  <div class="me-txt">
+    <div class="avail"><span class="dot" aria-hidden="true"></span><span lang="pt-BR">Aberto a oportunidades</span><span lang="en">Open to opportunities</span><span class="sep" aria-hidden="true">/</span><span>Colatina, ES · <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></span></div>
+    <h1 id="meName">Lucas Lemes <em>Félix</em></h1>
+    <div class="sub"><span lang="pt-BR">Desenvolvedor ABAP SAP <i aria-hidden="true">/</i> Apps em Flutter <i aria-hidden="true">/</i> Automação em Python</span><span lang="en">SAP ABAP Developer <i aria-hidden="true">/</i> Flutter apps <i aria-hidden="true">/</i> Python automation</span></div>
     <p lang="pt-BR">Comecei na automação comercial da Unimarka Distribuidora, no Espírito Santo, cuidando das campanhas de desconto e das cargas de dados para o sistema de vendas. Automatizar essas cargas me levou ao SAP, e desde junho de 2026 trabalho como desenvolvedor ABAP. Fora do SAP, desenvolvo apps em Flutter e automações em Python. Sou formando em Sistemas de Informação e tenho inglês avançado.</p>
     <p lang="en">I started in the sales automation team at Unimarka Distribuidora, a wholesale distributor in Espírito Santo, Brazil, managing discount campaigns and data loads for the sales system. Automating those loads led me to SAP, and since June 2026 I have worked as an ABAP developer. Outside SAP, I build Flutter apps and Python automations. I am finishing a bachelor's degree in Information Systems and speak advanced English.</p>
     <div class="links">
+      <a class="cv" lang="pt-BR" href="curriculo-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Baixar currículo (PDF)</a><a class="cv" lang="en" href="resume-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Download résumé (PDF)</a>
       <a href="https://github.com/Lfelix05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
       <a href="https://www.linkedin.com/in/lucas-lemes-f%C3%A9lix-649034325"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.2h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9v5.6h-4z"/></svg>LinkedIn</a>
-      <a class="cv" lang="pt-BR" href="curriculo-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Baixar currículo (PDF)</a><a class="cv" lang="en" href="resume-lucas-lemes-felix.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>Download résumé (PDF)</a>
     </div>
   </div>
-  <ol class="time">
-    <li><b><span lang="pt-BR">Desenvolvedor ABAP SAP</span><span lang="en">SAP ABAP Developer</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">jun/2026 – atual</span><span lang="en">Jun 2026 – present</span></span></li>
-    <li><b><span lang="pt-BR">Assistente de Automação Comercial</span><span lang="en">Sales Automation Assistant</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">ago/2025 – jun/2026</span><span lang="en">Aug 2025 – Jun 2026</span></span></li>
-    <li><b><span lang="pt-BR">Bacharelado em Sistemas de Informação</span><span lang="en">B.Sc. in Information Systems</span></b><span>UNESC · <span lang="pt-BR">jan/2023 – dez/2026</span><span lang="en">Jan 2023 – Dec 2026</span></span></li>
-  </ol>
+  <div class="pic"><div class="mono"><img src="foto-lucas.webp" alt="Foto de Lucas Lemes Félix" width="480" height="480" fetchpriority="high"></div></div>
+  <div class="tl">
+    <div class="tl-h"><span><span lang="pt-BR">Trajetória</span><span lang="en">Career</span></span><span aria-hidden="true">2023 → 2026</span></div>
+    <ol class="time">
+      <li><b><span lang="pt-BR">Desenvolvedor ABAP SAP</span><span lang="en">SAP ABAP Developer</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">jun/2026 – atual</span><span lang="en">Jun 2026 – present</span></span></li>
+      <li><b><span lang="pt-BR">Assistente de Automação Comercial</span><span lang="en">Sales Automation Assistant</span></b><span>Unimarka Distribuidora · <span lang="pt-BR">ago/2025 – jun/2026</span><span lang="en">Aug 2025 – Jun 2026</span></span></li>
+      <li><b><span lang="pt-BR">Bacharelado em Sistemas de Informação</span><span lang="en">B.Sc. in Information Systems</span></b><span>UNESC · <span lang="pt-BR">jan/2023 – dez/2026</span><span lang="en">Jan 2023 – Dec 2026</span></span></li>
+    </ol>
+  </div>
 </div></section>
 
 <style>
-.who{background:var(--bg);border-bottom:1px solid var(--line)}
-.who .wrap{display:flex;justify-content:center;padding:6px max(5vw,16px) 0}
-.seg{position:relative;display:inline-flex;gap:clamp(20px,5vw,56px)}
-.seg button{font:600 clamp(18px,2.2vw,22px) Literata,Georgia,serif;min-height:52px;padding:8px 2px 12px;border:0;background:none;color:var(--mute);cursor:pointer;transition:color .3s}
-.seg button:hover,.seg button[aria-pressed=true]{color:var(--ink)}
-.seg .ind{position:absolute;bottom:-1px;height:3px;border-radius:3px;background:var(--red);transition:left .35s ease,width .35s ease}
-@media(max-width:600px){.seg{gap:22px}}
+/* Faixa de tecnologias: decorativa (aria-hidden); a lista completa e acessível está na seção Stack. */
+.ticker{overflow:hidden;background:#081f3b;color:#c4d3e6;border-top:1px solid rgba(255,255,255,.08);border-bottom:3px solid var(--carmine);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .track{display:flex;width:max-content;animation:tick 48s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:22px;padding:14px 11px;font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ticker span::after{content:"";width:6px;height:6px;background:#ff5a63;transform:rotate(45deg);margin-left:11px}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>ABAP OO</span><span>CDS Views</span><span>OData</span><span>SAP SD</span><span>SAP FI</span><span>Node.js</span><span>SQL Server</span><span>Python</span><span>Flutter</span><span>Firebase</span><span>FastAPI</span><span>GitHub Actions</span>
+  <span>ABAP OO</span><span>CDS Views</span><span>OData</span><span>SAP SD</span><span>SAP FI</span><span>Node.js</span><span>SQL Server</span><span>Python</span><span>Flutter</span><span>Firebase</span><span>FastAPI</span><span>GitHub Actions</span>
+</div></div>
+
+<style>
+.who{background:var(--bg);padding:clamp(40px,5vw,64px) var(--pad) 0}
+.who .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.who-l{margin:0;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.seg{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:var(--soft);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+.seg button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;font:600 clamp(15px,1.7vw,17px) var(--serif);min-height:50px;padding:0 clamp(16px,2.4vw,28px);border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer;transition:color .35s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{color:var(--bg)}
+.seg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg .ind{position:absolute;top:5px;bottom:5px;left:5px;border-radius:99px;background:var(--ink);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--ink) 50%,transparent);transition:left .45s var(--ease),width .45s var(--ease),background-color .7s}
+@media(max-width:440px){.seg svg{display:none}.seg button{padding:0 14px;font-size:15px}}
 </style>
 <div class="who"><div class="wrap">
+  <p class="who-l" aria-hidden="true"><span lang="pt-BR">Escolha uma área</span><span lang="en">Choose an area</span></p>
   <div class="seg" role="group" aria-label="Área / Area">
-    <button type="button" id="bSap" aria-pressed="true">ABAP SAP</button>
-    <button type="button" id="bMob" aria-pressed="false"><span lang="pt-BR">Mobile e automação</span><span lang="en">Mobile &amp; automation</span></button>
     <span class="ind" aria-hidden="true"></span>
+    <button type="button" id="bSap" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>ABAP SAP</button>
+    <button type="button" id="bMob" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span lang="pt-BR">Mobile e automação</span><span lang="en">Mobile &amp; automation</span></button>
   </div>
 </div></div>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.role{color:var(--red);font-size:16px;margin-bottom:14px;font-weight:600}
-.hero .big{font-size:clamp(34px,4.6vw,50px);margin-bottom:18px}
-.hero p{font-size:18px;color:var(--mute)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--red)}.btn.main:hover{background:var(--red);border-color:var(--red)}
-.flow{position:relative;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:26px clamp(16px,3vw,30px)}
-.flow .cap{font-size:14px;color:var(--mute);margin-bottom:16px}
-.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
-.node{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px;box-shadow:4px 4px 0 var(--line)}
+.hero{padding-top:clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.hero .big{font-size:clamp(36px,5vw,62px);letter-spacing:-.035em;line-height:1.02;margin-bottom:22px}
+.hero p{font-size:18.5px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--card) 60%,transparent);transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main:hover{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 14px 30px -12px var(--red)}
+/* Figura de prancha: grade fina ao fundo e marcas de corte nos quatro cantos. */
+.flow{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px clamp(18px,3vw,34px) 30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55);counter-reset:n}
+.flow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--blue) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--blue) 9%,transparent) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(160deg,#000,transparent 75%);mask-image:linear-gradient(160deg,#000,transparent 75%)}
+.flow::after{content:"";position:absolute;inset:-9px;pointer-events:none;--c:color-mix(in srgb,var(--blue) 65%,transparent);
+ background:linear-gradient(var(--c),var(--c)) 0 0/16px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 16px,linear-gradient(var(--c),var(--c)) 100% 0/16px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 16px,linear-gradient(var(--c),var(--c)) 0 100%/16px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 16px,linear-gradient(var(--c),var(--c)) 100% 100%/16px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 16px;background-repeat:no-repeat}
+.flow>*{position:relative}
+.flow .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-bottom:16px;margin-bottom:22px;border-bottom:1px dashed var(--line)}
+.flow .cap .fig{color:var(--red);white-space:nowrap}
+.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:18px;align-items:center}
+.node{position:relative;counter-increment:n;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.node::before{content:counter(n,decimal-leading-zero);position:absolute;right:12px;top:11px;font:500 11px/1 var(--mono);color:var(--mute);opacity:.7}
+.node:hover{border-color:var(--blue);transform:translateX(3px)}
 .node strong{display:block;font-size:17px}.node span{font-size:14px;color:var(--mute)}
-.node.sap{border-color:var(--blue);box-shadow:4px 4px 0 color-mix(in srgb,var(--blue) 28%,transparent)}.node.sap strong{color:var(--blue)}
-.note{font-size:14px;color:var(--mute);border-left:2px solid var(--red);padding-left:12px;line-height:1.45}
-.link{height:30px;width:15em;max-width:100%;display:flex;justify-content:center;align-items:center;position:relative}
-.link::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--ink)}
-.link em{position:relative;background:var(--soft);font:500 12px "JetBrains Mono",monospace;font-style:normal;color:var(--red);padding:0 6px}
-.res .row{padding:12px 0;border-top:1px solid var(--line)}
-.res .lbl{font-weight:600;font-size:16px;margin-bottom:8px}
-.res .bars{display:grid;gap:6px}
-.res .bar{height:30px;border-radius:5px;position:relative;min-width:6px}
-.res .bar>span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap}
-.res .old{background:color-mix(in srgb,var(--mute) 22%,transparent)}
-.res .new{background:var(--red)}
-.res .new>span{left:calc(100% + 10px);color:var(--red);font-weight:600}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.link{width:100%}}
+.node.sap{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 12%,transparent),0 10px 30px -12px color-mix(in srgb,var(--blue) 60%,transparent)}.node.sap strong{color:var(--blue)}
+.note{font-size:14px;color:var(--mute);border-left:2px solid var(--red);padding-left:12px;line-height:1.5}
+.link{height:38px;width:15em;max-width:100%;display:flex;justify-content:center;align-items:center;position:relative}
+.link::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent)}
+/* Pacote de dados descendo pelo conector. */
+.link::after{content:"";position:absolute;left:calc(50% - 3px);top:0;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red),0 0 2px var(--red);animation:pkt 2.6s linear infinite;opacity:0}
+.flow .link:nth-child(5)::after{animation-delay:.85s}.flow .link:nth-child(7)::after{animation-delay:1.7s}
+@keyframes pkt{0%{top:-4px;opacity:0}20%,80%{opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+.link em{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:99px;font:500 11.5px/1.6 var(--mono);font-style:normal;color:var(--red);padding:1px 10px}
+.res .row{padding:16px 0;border-top:1px solid var(--line)}
+.res .row:first-of-type{border-top:0;padding-top:0}
+.res .lbl{font-weight:600;font-size:16px;margin-bottom:10px}
+.res .bars{display:grid;gap:8px}
+.res .bar{height:34px;border-radius:8px;position:relative;min-width:7px;width:var(--w);transition:width 1.3s var(--ease)}
+.res .bar>span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap;transition:opacity .5s .6s}
+.res .old{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mute) 20%,transparent) 0 8px,color-mix(in srgb,var(--mute) 13%,transparent) 8px 16px)}
+.res .new{background:linear-gradient(90deg,var(--red),color-mix(in srgb,var(--red) 70%,#ff9a3c));transition-delay:.35s;box-shadow:0 6px 16px -6px var(--red)}
+.res .new>span{left:calc(100% + 12px);color:var(--red);font-weight:600}
+/* As barras crescem quando a figura entra na tela (a classe .seen chega pelo observador de rolagem). */
+.js .res:not(.seen) .bar{width:7px}.js .res:not(.seen) .bar>span{opacity:0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.link{width:100%}.flow::after{inset:-6px}}
 </style>
 <section class="band hero"><div class="wrap">
-  <div data-for="sap">
-    <div class="role"><span lang="pt-BR">Desenvolvedor ABAP SAP · SD e FI</span><span lang="en">SAP ABAP Developer · SD and FI</span></div>
-    <h2 class="big"><span lang="pt-BR">Conecto o SAP ao que está fora dele.</span><span lang="en">I connect SAP to everything outside it.</span></h2>
+  <div data-for="sap" class="rv">
+    <div class="kick"><span lang="pt-BR">Desenvolvedor ABAP SAP · SD e FI</span><span lang="en">SAP ABAP Developer · SD and FI</span></div>
+    <h2 class="big"><span lang="pt-BR">Conecto o SAP <em>ao que está fora dele.</em></span><span lang="en">I connect SAP <em>to everything outside it.</em></span></h2>
     <p lang="pt-BR">Desenvolvo e corrijo processos em ABAP, crio CDS Views e serviços OData, investigo comportamentos de programas standard e construo integrações e automações em Node.js e Python.</p>
     <p lang="en">I build and fix ABAP processes, create CDS views and OData services, investigate the behaviour of standard programs, and build integrations and automations with Node.js and Python.</p>
-    <div class="cta"><a class="btn main" href="#casos"><span lang="pt-BR">Ver estudos de caso</span><span lang="en">See case studies</span></a><a class="btn" href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></div>
+    <div class="cta"><a class="btn main" href="#casos"><span lang="pt-BR">Ver estudos de caso</span><span lang="en">See case studies</span><span class="arr" aria-hidden="true">→</span></a><a class="btn" href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></div>
   </div>
-  <div data-for="mob">
-    <div class="role"><span lang="pt-BR">Automações, integrações e apps</span><span lang="en">Automations, integrations and apps</span></div>
-    <h2 class="big"><span lang="pt-BR">Tiro o trabalho repetitivo do seu dia.</span><span lang="en">I take the repetitive work off your day.</span></h2>
+  <div data-for="mob" class="rv">
+    <div class="kick"><span lang="pt-BR">Automações, integrações e apps</span><span lang="en">Automations, integrations and apps</span></div>
+    <h2 class="big"><span lang="pt-BR">Tiro o trabalho repetitivo <em>do seu dia.</em></span><span lang="en">I take the repetitive work <em>off your day.</em></span></h2>
     <p lang="pt-BR">Transformo planilhas e tarefas manuais em processos automáticos, conecto sistemas que hoje não conversam e desenvolvo apps Android sob medida. Você recebe o projeto funcionando, com código e documentação.</p>
     <p lang="en">I turn spreadsheets and manual tasks into automatic processes, connect systems that don't talk to each other, and build custom Android apps. You get a working project, with source code and documentation.</p>
-    <div class="cta"><a class="btn main" href="#contato"><span lang="pt-BR">Pedir um orçamento</span><span lang="en">Request a quote</span></a><a class="btn" href="#servicos"><span lang="pt-BR">Ver serviços</span><span lang="en">See services</span></a></div>
+    <div class="cta"><a class="btn main" href="#contato"><span lang="pt-BR">Pedir um orçamento</span><span lang="en">Request a quote</span><span class="arr" aria-hidden="true">→</span></a><a class="btn" href="#servicos"><span lang="pt-BR">Ver serviços</span><span lang="en">See services</span></a></div>
   </div>
-  <figure class="flow res" data-for="mob" aria-label="Antes e depois / Before and after">
-    <div class="cap"><span lang="pt-BR">Resultados de automações que já entreguei</span><span lang="en">Results from automations I have delivered</span></div>
-    <div class="row"><div class="lbl"><span lang="pt-BR">Cadastro de 10 a 15 campanhas de desconto</span><span lang="en">Setting up 10 to 15 discount campaigns</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: uma tarde</span><span lang="en">Before: an afternoon</span></span></div><div class="bar new" style="width:22%"><span><span lang="pt-BR">Depois: cerca de 1 hora</span><span lang="en">After: about 1 hour</span></span></div></div></div>
-    <div class="row"><div class="lbl"><span lang="pt-BR">Pedidos conferidos à mão todos os dias</span><span lang="en">Orders checked by hand every day</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: 10 a 20 por dia</span><span lang="en">Before: 10 to 20 a day</span></span></div><div class="bar new" style="width:2%"><span><span lang="pt-BR">Depois: nenhum</span><span lang="en">After: none</span></span></div></div></div>
-    <div class="row"><div class="lbl"><span lang="pt-BR">Etapas manuais para enviar dados entre sistemas</span><span lang="en">Manual steps to move data between systems</span></div><div class="bars"><div class="bar old" style="width:100%"><span><span lang="pt-BR">Antes: exportar, importar, conferir</span><span lang="en">Before: export, import, check</span></span></div><div class="bar new" style="width:2%"><span><span lang="pt-BR">Depois: envio automático</span><span lang="en">After: automatic</span></span></div></div></div>
+  <figure class="flow res rv" data-for="mob" aria-label="Antes e depois / Before and after" style="--d:.15s">
+    <div class="cap"><span><span lang="pt-BR">Resultados de automações que já entreguei</span><span lang="en">Results from automations I have delivered</span></span><span class="fig" aria-hidden="true">FIG. 02</span></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Cadastro de 10 a 15 campanhas de desconto</span><span lang="en">Setting up 10 to 15 discount campaigns</span></div><div class="bars"><div class="bar old" style="--w:100%"><span><span lang="pt-BR">Antes: uma tarde</span><span lang="en">Before: an afternoon</span></span></div><div class="bar new" style="--w:22%"><span><span lang="pt-BR">Depois: cerca de 1 hora</span><span lang="en">After: about 1 hour</span></span></div></div></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Pedidos conferidos à mão todos os dias</span><span lang="en">Orders checked by hand every day</span></div><div class="bars"><div class="bar old" style="--w:100%"><span><span lang="pt-BR">Antes: 10 a 20 por dia</span><span lang="en">Before: 10 to 20 a day</span></span></div><div class="bar new" style="--w:2%"><span><span lang="pt-BR">Depois: nenhum</span><span lang="en">After: none</span></span></div></div></div>
+    <div class="row"><div class="lbl"><span lang="pt-BR">Etapas manuais para enviar dados entre sistemas</span><span lang="en">Manual steps to move data between systems</span></div><div class="bars"><div class="bar old" style="--w:100%"><span><span lang="pt-BR">Antes: exportar, importar, conferir</span><span lang="en">Before: export, import, check</span></span></div><div class="bar new" style="--w:2%"><span><span lang="pt-BR">Depois: envio automático</span><span lang="en">After: automatic</span></span></div></div></div>
   </figure>
-  <figure class="flow" data-for="sap" aria-label="SAP → Node.js → SQL Server">
-    <div class="cap"><span lang="pt-BR">Uma integração que desenvolvi de ponta a ponta</span><span lang="en">An integration I built end to end</span></div>
+  <figure class="flow rv" data-for="sap" aria-label="SAP → Node.js → SQL Server" style="--d:.15s">
+    <div class="cap"><span><span lang="pt-BR">Uma integração que desenvolvi de ponta a ponta</span><span lang="en">An integration I built end to end</span></span><span class="fig" aria-hidden="true">FIG. 01</span></div>
     <div class="step"><div class="node sap"><strong>SAP ERP</strong><span><span lang="pt-BR">ABAP · cadastro e validação das campanhas</span><span lang="en">ABAP · campaign setup and validation</span></span></div><div class="note"><span lang="pt-BR">Regras de negócio num só lugar: o SAP é a fonte da verdade.</span><span lang="en">Business rules in one place: SAP is the single source of truth.</span></div></div>
     <div class="link"><em><span lang="pt-BR">HTTP · XML</span><span lang="en">HTTP · XML</span></em></div>
     <div class="step"><div class="node"><strong>API Node.js</strong><span><span lang="pt-BR">recebe o XML e chama a procedure</span><span lang="en">receives the XML, calls the procedure</span></span></div><div class="note"><span lang="pt-BR">Disparo por job agendado ou por botão de reenvio.</span><span lang="en">Triggered by a scheduled job or a resend button.</span></div></div>
@@ -214,49 +322,72 @@ body[data-mode=sap] [data-for=mob],body[data-mode=mob] [data-for=sap]{display:no
 
 <style>
 .casos{background:var(--soft);border-block:1px solid var(--line)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:28px}
-.head p{color:var(--mute);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.case{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .2s ease}
-.case:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 14px 30px rgba(0,0,0,.18)}
-.case.away{opacity:0;transform:none;box-shadow:none}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tags>span{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-.tags>span.m{border-color:var(--blue);color:var(--blue);font-weight:600}
-.case h3{margin-bottom:10px}.case>p{color:var(--mute);font-size:16px}
-.metric{margin:6px 0 16px;padding:12px 14px;border-left:3px solid var(--red);background:var(--soft);font-size:16px}
-.metric b{display:block;font-size:22px;line-height:1.2;color:var(--red)}
-.read{margin-top:auto;font:600 16px Literata,Georgia,serif;color:var(--blue);background:none;border:0;border-top:1px solid var(--line);padding:12px 0 0;min-height:44px;cursor:pointer;width:100%;text-align:left}
-.read:hover{color:var(--red)}
-.dlg{width:min(780px,calc(100% - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+/* Cartões com "holofote": um brilho suave segue o ponteiro (variáveis --mx/--my definidas no JS). */
+.case,.card,.sv{position:relative;isolation:isolate}
+.case::before,.card::before,.sv::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--blue) 13%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
+.case:hover::before,.card:hover::before,.sv:hover::before{opacity:1}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease,opacity .2s ease}
+.case:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 50%,var(--line));box-shadow:0 26px 50px -24px rgba(0,0,0,.6)}
+.case.away{opacity:0!important;transform:none;box-shadow:none}
+.case-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:18px}
+.no{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.no b{color:var(--red);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags>span{font:500 11.5px/1 var(--mono);letter-spacing:.03em;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tags>span.m{border-color:color-mix(in srgb,var(--blue) 60%,transparent);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);font-weight:600}
+.case h3{margin-bottom:12px;font-size:clamp(21px,2vw,25px);letter-spacing:-.02em}.case>p{color:var(--mute);font-size:16px}
+.metric{position:relative;margin:8px 0 22px;padding:16px 18px 16px 22px;border-radius:12px;background:color-mix(in srgb,var(--red) 7%,var(--soft));border:1px solid color-mix(in srgb,var(--red) 20%,transparent);font-size:15.5px;color:var(--mute)}
+.metric::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+.metric b{display:block;font-size:21px;line-height:1.25;color:var(--red);margin-bottom:3px;letter-spacing:-.01em}
+.read{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 16px var(--serif);color:var(--blue);background:none;border:0;border-top:1px solid var(--line);padding:16px 0 0;min-height:44px;cursor:pointer;width:100%;text-align:left;transition:color .25s}
+.read .arr{line-height:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);transition:transform .3s var(--ease),background-color .25s,border-color .25s,color .25s}
+.case:hover .read{color:var(--red)}
+.case:hover .read .arr{transform:translateX(4px);background:var(--red);border-color:var(--red);color:#fff}
+.dlg{width:min(860px,calc(100% - 24px));max-height:min(90vh,940px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.55)}
 .dlg[open]{display:flex;flex-direction:column}
 .dlg>*{will-change:opacity}
-.dlg::backdrop{background:rgba(5,8,14,.6);backdrop-filter:blur(3px)}
-@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
-@keyframes fade{from{opacity:0}}
+.dlg::backdrop{background:rgba(4,8,16,.66);backdrop-filter:blur(5px)}
 html:has(.dlg[open]){overflow:hidden}
-.dlg header{display:flex;align-items:flex-start;gap:16px;padding:22px clamp(18px,4vw,32px) 16px;border-bottom:1px solid var(--line)}
-.dlg header h3{font-size:clamp(22px,3vw,28px)}
-.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
-.dlg .body{overflow-y:auto;padding:8px clamp(18px,4vw,32px) 24px}
-.dlg h4{font-size:16px;margin:20px 0 6px;color:var(--red)}
-.dlg p,.dlg li{font-size:16.5px}.dlg ul{padding-left:1.2em;margin:0 0 .8em}.dlg li{margin-bottom:6px}
-.code{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
-.code .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-.code .cp{font:600 13px Literata,Georgia,serif;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-.code pre{margin:0;padding:14px 16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
-.code .c{color:var(--mute);font-style:italic}
+.dlg header{display:flex;align-items:flex-start;gap:16px;padding:24px clamp(18px,4vw,36px) 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft),var(--bg))}
+.dlg header .no{display:block;margin-bottom:14px}
+.dlg header .tags{margin-bottom:14px}
+.dlg header h3{font-size:clamp(23px,3vw,31px);letter-spacing:-.025em}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .3s var(--ease),border-color .25s,color .25s}
+.x:hover{transform:rotate(90deg);border-color:var(--red);color:var(--red)}
+.dlg .body{overflow-y:auto;padding:12px clamp(18px,4vw,36px) 28px;scrollbar-color:var(--line) transparent}
+.dlg .body>.metric{margin-top:14px}
+.dlg h4{display:flex;align-items:center;gap:12px;font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:30px 0 12px;color:var(--red)}
+.dlg h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.dlg p,.dlg li{font-size:16.5px}.dlg ul{padding-left:0;margin:0 0 .8em;list-style:none}
+.dlg li{position:relative;margin-bottom:10px;padding-left:22px}
+.dlg li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border:1.5px solid var(--red);transform:rotate(45deg)}
+/* Bloco de código: numeração de linhas por contador CSS e realce simples de sintaxe. */
+.code{margin:8px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--bg) 70%,#000)}
+.code .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 6px 5px 14px;border-bottom:1px solid var(--line);background:var(--soft);font:500 12px var(--mono);letter-spacing:.04em;color:var(--mute)}
+.code .bar2>span:first-child{display:inline-flex;align-items:center;gap:9px}
+.code .bar2>span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.code .cp{font:600 12.5px var(--mono);min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .25s,color .25s}
+.code .cp:hover{border-color:var(--blue);color:var(--blue)}
+.code pre{margin:0;padding:14px 0;font-size:13px;line-height:1.65;color:var(--ink)}
+.code pre code{display:block;min-width:max-content;counter-reset:ln}
+.code .ln{display:block;position:relative;min-height:1.65em;padding:0 20px 0 4em}
+.code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.7em;text-align:right;color:var(--mute);opacity:.45}
+.code .ln:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.code .c{color:var(--mute);font-style:italic}.code .k{color:var(--blue);font-weight:600}.code .s{color:#f0b37e}.code .f{color:#c9a7ff}.code .n{color:var(--red)}
+body[data-mode=mob] .code .s{color:#9a4a12}body[data-mode=mob] .code .f{color:#6b3fc4}
 .dlg .hint{font-size:14px;color:var(--mute)}
-.dlg footer{display:flex;justify-content:space-between;gap:12px;padding:12px clamp(18px,4vw,32px);border-top:1px solid var(--line)}
-.dlg footer button{font:600 15px Literata,Georgia,serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.dlg footer{display:flex;justify-content:space-between;gap:12px;padding:14px clamp(18px,4vw,36px);border-top:1px solid var(--line);background:var(--soft)}
+.dlg footer button{font:600 15px var(--serif);min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .25s,color .25s}
+.dlg footer button:not(:disabled):hover{border-color:var(--blue);color:var(--blue)}
 .dlg footer button:disabled{opacity:.35;cursor:default}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band casos" id="casos" data-for="sap"><div class="wrap">
-  <div class="head"><h2><span lang="pt-BR">Estudos de caso</span><span lang="en">Case studies</span></h2><p><span lang="pt-BR">Projetos reais de trabalho, descritos sem dados ou nomes internos da empresa.</span><span lang="en">Real work projects, described without the company's internal data or names.</span></p></div>
+  <div class="head rv"><div><div class="kick"><b>01</b><span lang="pt-BR">Casos SAP</span><span lang="en">SAP cases</span></div><h2><span lang="pt-BR">Estudos de caso</span><span lang="en">Case studies</span></h2></div><p><span lang="pt-BR">Projetos reais de trabalho, descritos sem dados ou nomes internos da empresa.</span><span lang="en">Real work projects, described without the company's internal data or names.</span></p></div>
   <div class="grid" id="caseGrid"></div>
   <dialog class="dlg" id="caseDlg" aria-labelledby="dlgTitle">
-    <header><div style="flex:1"><div class="tags" id="dlgTags"></div><h3 id="dlgTitle"></h3></div><button class="x" type="button" id="dlgClose" aria-label="Fechar / Close">×</button></header>
+    <header><div style="flex:1"><span class="no" id="dlgNo"></span><div class="tags" id="dlgTags"></div><h3 id="dlgTitle"></h3></div><button class="x" type="button" id="dlgClose" aria-label="Fechar / Close">×</button></header>
     <div class="body" id="dlgBody"></div>
     <footer><button type="button" id="dlgPrev">← <span lang="pt-BR">Caso anterior</span><span lang="en">Previous</span></button><button type="button" id="dlgNext"><span lang="pt-BR">Próximo caso</span><span lang="en">Next</span> →</button></footer>
   </dialog>
@@ -264,133 +395,187 @@ html:has(.dlg[open]){overflow:hidden}
 
 <style>
 .svc{background:var(--soft);border-block:1px solid var(--line)}
-.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.sv{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:22px}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,2.6vw,30px);display:flex;flex-direction:column;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.sv>*{position:relative}
+.sv::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--red));transform:scaleX(.18);transform-origin:left;transition:transform .5s var(--ease)}
+.sv:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 40%,var(--line));box-shadow:0 26px 50px -26px rgba(13,20,32,.35)}
+.sv:hover::after{transform:none}
+.sv-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent)}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sv h3{margin-bottom:10px}.sv p{font-size:16px;color:var(--mute)}
-.sv ul{padding-left:1.1em;margin:0;font-size:15.5px}
-.sv .ex{margin-top:14px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
-.sv .ex b{color:var(--red)}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
-.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
-.steps b{display:block;font-size:18px;margin-bottom:4px}.steps li>span{font-size:15.5px;color:var(--mute)}
-@media(max-width:960px){.svcs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.chk{list-style:none;padding:0;margin:4px 0 0;font-size:15.5px}
+.chk li{position:relative;padding-left:28px;margin-bottom:9px}
+.chk li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--blue) 14%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b4f8a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+body[data-mode=sap] .chk li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fb3f0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+.sv .ex{margin-top:auto;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px dashed var(--line);font-size:15px}
+.sv .chk{margin-bottom:20px}
+.sv .ex b{display:block;font:600 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.steps{position:relative;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps::before{content:"";position:absolute;top:25px;left:25px;right:25px;height:1.5px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.steps li{position:relative;counter-increment:s}
+.steps li::before{content:"0" counter(s);position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);border:1.5px solid var(--red);color:var(--red);font:600 15px var(--mono);margin-bottom:20px;box-shadow:0 0 0 8px var(--bg);transition:background-color .3s,color .3s}
+.steps li:hover::before{background:var(--red);color:#fff}
+.steps b{display:block;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}.steps li>span{font-size:15.5px;color:var(--mute)}
+@media(max-width:960px){.svcs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps::before{display:block;top:26px;bottom:26px;left:25px;right:auto;width:1.5px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 8px,transparent 8px 14px)}
+ .steps li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:18px;padding-bottom:26px}.steps li::before{grid-row:span 2;margin:0}}
 </style>
 <section class="band svc" id="servicos" data-for="mob"><div class="wrap">
-  <div class="head"><h2><span lang="pt-BR">O que eu faço por você</span><span lang="en">What I can do for you</span></h2><p><span lang="pt-BR">Projetos sob medida, do entendimento do problema à entrega.</span><span lang="en">Custom projects, from understanding the problem to delivery.</span></p></div>
+  <div class="head rv"><div><div class="kick"><b>01</b><span lang="pt-BR">Serviços</span><span lang="en">Services</span></div><h2><span lang="pt-BR">O que eu faço por você</span><span lang="en">What I can do for you</span></h2></div><p><span lang="pt-BR">Projetos sob medida, do entendimento do problema à entrega.</span><span lang="en">Custom projects, from understanding the problem to delivery.</span></p></div>
   <div class="svcs" id="svcGrid"></div>
 </div></section>
 
 <section class="band" id="processo" data-for="mob"><div class="wrap">
-  <div class="head"><h2><span lang="pt-BR">Como trabalho</span><span lang="en">How I work</span></h2></div>
+  <div class="head rv"><div><div class="kick"><b>02</b><span lang="pt-BR">Processo</span><span lang="en">Process</span></div><h2><span lang="pt-BR">Como trabalho</span><span lang="en">How I work</span></h2></div></div>
   <ol class="steps" id="stepList"></ol>
 </div></section>
 
 <style>
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{position:relative;border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.projs-band{background:var(--soft);border-block:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,2.6vw,30px);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 26px 50px -26px rgba(13,20,32,.35)}
 /* "Link esticado": o link do título cobre o card inteiro; os outros links ficam por cima e continuam clicáveis. */
-.card h3 a{color:inherit;text-decoration:none}
-.card h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
-.card h3 a:focus-visible{outline:none}.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.card h3 a{color:inherit;text-decoration:none;transition:color .25s}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card h3 a:focus-visible{outline:none}.card:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
 .card:hover h3 a{color:var(--blue)}
-.card .gh{display:inline-flex;align-items:center;gap:6px}
-.card .gh svg{width:17px;height:17px;fill:currentColor}
-.card .kind{font-size:14px;color:var(--red);font-weight:600;margin-bottom:6px}
-.card h3{margin-bottom:10px}.card p{font-size:16px;color:var(--mute)}
-.card ul{padding-left:1.1em;margin:0 0 14px;font-size:15.5px}
-.links2{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
-.links2 a{position:relative;z-index:1;font-weight:600;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:960px){.proj{grid-template-columns:minmax(0,1fr)}}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.card .kind{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.card h3{margin-bottom:12px;font-size:clamp(21px,2vw,25px);letter-spacing:-.02em}.card p{font-size:16px;color:var(--mute)}
+.card ul{list-style:none;padding:0;margin:0 0 18px;font-size:15.5px}
+.card li{position:relative;padding-left:20px;margin-bottom:8px}
+.card li::before{content:"";position:absolute;left:1px;top:.62em;width:7px;height:7px;border:1.5px solid var(--red);transform:rotate(45deg)}
+.links2{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.links2 a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);transition:border-color .25s,color .25s,background-color .25s}
+.links2 a:hover{border-color:var(--blue);color:var(--blue)}
+.links2 a.alt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links2 a.alt:hover{background:var(--red);border-color:var(--red);color:#fff}
+.links2 a:hover .arr{transform:translateX(3px)}
+.links2 svg{width:17px;height:17px;fill:currentColor}
+/* Projeto em destaque: ocupa a linha inteira, com texto e destaques lado a lado. */
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"top top" "h ul" "p ul" "lk ul";column-gap:clamp(28px,5vw,72px);align-content:start;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 7%,var(--card)),var(--card) 55%)}
+.card.feat .c-top{grid-area:top}.card.feat h3{grid-area:h;font-size:clamp(28px,3.2vw,40px)}.card.feat>p{grid-area:p;font-size:17px}.card.feat ul{grid-area:ul;align-self:center;margin:0;padding:20px 22px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.card.feat .links2{grid-area:lk;margin-top:8px}
+.feat-b{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--red);color:#fff}
+@media(max-width:1020px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}.proj>.card:last-child:nth-child(even){grid-column:1/-1}}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.card.feat{display:flex}.card.feat ul{margin:4px 0 18px}}
 </style>
-<section class="band" id="projetos" data-for="mob"><div class="wrap">
-  <div class="head"><h2><span lang="pt-BR">Projetos que você pode ver funcionando</span><span lang="en">Projects you can see working</span></h2><p><span lang="pt-BR">Código aberto no GitHub: dá para conferir como eu trabalho.</span><span lang="en">Open source on GitHub, so you can check how I work.</span></p></div>
+<section class="band projs-band" id="projetos" data-for="mob"><div class="wrap">
+  <div class="head rv"><div><div class="kick"><b>03</b><span lang="pt-BR">Código aberto</span><span lang="en">Open source</span></div><h2><span lang="pt-BR">Projetos que você pode ver funcionando</span><span lang="en">Projects you can see working</span></h2></div><p><span lang="pt-BR">Código aberto no GitHub: dá para conferir como eu trabalho.</span><span lang="en">Open source on GitHub, so you can check how I work.</span></p></div>
   <div class="proj" id="projGrid"></div>
 </div></section>
 
 <section class="band stack" id="stack-mobile" data-for="mob"><div class="wrap">
-  <div class="head"><h2>Stack</h2><p><span lang="pt-BR">Tecnologias que uso nos meus projetos públicos no GitHub.</span><span lang="en">Technologies I use in my public GitHub projects.</span></p></div>
+  <div class="head rv"><div><div class="kick"><b>04</b><span lang="pt-BR">Ferramentas</span><span lang="en">Toolbox</span></div><h2>Stack</h2></div><p><span lang="pt-BR">Tecnologias que uso nos meus projetos públicos no GitHub.</span><span lang="en">Technologies I use in my public GitHub projects.</span></p></div>
   <div class="cols" id="stackMob"></div>
 </div></section>
 
 <style>
-.stack{background:var(--soft);border-block:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.cols h3{font-size:18px;margin-bottom:10px;color:var(--blue)}
-.cols ul{list-style:none;padding:0;margin:0}.cols li{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
-@media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;transition:border-color .3s}
+.sk:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.sk h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-bottom:14px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
+.sk h3 small{font:500 11px var(--mono);color:var(--mute);letter-spacing:.06em}
+.sk ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:14.5px;line-height:1.35;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);transition:border-color .25s,color .25s,transform .25s var(--ease)}
+.sk li:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+@media(max-width:1020px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band stack" id="stack" data-for="sap"><div class="wrap">
-  <div class="head"><h2>Stack</h2></div>
+  <div class="head rv"><div><div class="kick"><b>02</b><span lang="pt-BR">Ferramentas</span><span lang="en">Toolbox</span></div><h2>Stack</h2></div></div>
   <div class="cols" id="stackCols"></div>
 </div></section>
 
 <style>
+.learn{background:var(--soft);border-block:1px solid var(--line)}
 .learn .wrap>.head p{max-width:60ch}
-.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.lc{border:1px dashed var(--line);border-radius:10px;padding:22px;position:relative}
-.lc .st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);margin-bottom:10px}
-.lc h3{font-size:20px;margin-bottom:8px}.lc p{font-size:15.5px;color:var(--mute);margin:0}
-.goal{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 18px;border-left:3px solid var(--red);background:var(--soft);font-size:16px}
-.goal b{color:var(--red)}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lc{position:relative;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:var(--r);padding:clamp(24px,2.6vw,30px);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.lc .st{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);margin-bottom:16px}
+.lc .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.lc h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px;letter-spacing:-.02em}.lc p{font-size:16px;color:var(--mute);margin:0}
+.goal{position:relative;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:22px 26px;border-radius:var(--r);background:linear-gradient(120deg,color-mix(in srgb,var(--red) 12%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--red) 30%,var(--line));font-size:17px}
+.goal .ic{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent)}
+.goal b{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.goal>span:last-child{flex:1 1 320px;font-weight:600}
 @media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band learn" id="estudos" data-for="sap"><div class="wrap">
-  <div class="head"><h2><span lang="pt-BR">Estudando agora</span><span lang="en">Currently learning</span></h2><p><span lang="pt-BR">Já crio e mantenho CDS Views e serviços OData no trabalho. O próximo passo é o modelo atual de desenvolvimento ABAP, que ainda estou estudando.</span><span lang="en">I already create and maintain CDS views and OData services at work. My next step is the current ABAP development model, which I am still studying.</span></p></div>
+  <div class="head rv"><div><div class="kick"><b>03</b><span lang="pt-BR">Próximos passos</span><span lang="en">Next steps</span></div><h2><span lang="pt-BR">Estudando agora</span><span lang="en">Currently learning</span></h2></div><p><span lang="pt-BR">Já crio e mantenho CDS Views e serviços OData no trabalho. O próximo passo é o modelo atual de desenvolvimento ABAP, que ainda estou estudando.</span><span lang="en">I already create and maintain CDS views and OData services at work. My next step is the current ABAP development model, which I am still studying.</span></p></div>
   <div class="lgrid" id="learnGrid"></div>
-  <div class="goal"><b><span lang="pt-BR">Meta</span><span lang="en">Goal</span></b><span><span lang="pt-BR">Certificação SAP Certified Associate – Back-End Developer – ABAP Cloud (C_ABAPD)</span><span lang="en">SAP Certified Associate – Back-End Developer – ABAP Cloud certification (C_ABAPD)</span></span></div>
+  <div class="goal rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"/></svg></span><b><span lang="pt-BR">Meta</span><span lang="en">Goal</span></b><span><span lang="pt-BR">Certificação SAP Certified Associate – Back-End Developer – ABAP Cloud (C_ABAPD)</span><span lang="en">SAP Certified Associate – Back-End Developer – ABAP Cloud certification (C_ABAPD)</span></span></div>
 </div></section>
 
 <style>
-.contact{background:var(--ink);color:var(--bg)}
-.contact h2{margin-bottom:12px}.contact p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
-.contact .cta a{border-color:var(--bg);color:var(--bg)}
-.contact .cta a.main{background:var(--bg);color:var(--ink)}
-.contact .cta a:hover{border-color:var(--red)}
-.contact small{display:block;margin-top:40px;font-size:14px;opacity:.7}
-.contact .cols2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* Contato: a mesma placa azul-prússia do cabeçalho fecha a página, nas duas abas. */
+.contact{position:relative;overflow:hidden;isolation:isolate;color-scheme:dark;color:#f3f6fb;background:linear-gradient(160deg,#081f3b 0%,#0a2c52 55%,#0b3a66 100%);
+ --ink:#f3f6fb;--bg:#0a2c52;--mute:#c4d3e6;--line:rgba(255,255,255,.18);--soft:rgba(255,255,255,.06);--card:rgba(255,255,255,.06);--red:#ff7a82;--blue:#9fd0ff;padding-bottom:0}
+.contact::before{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;right:-30vmax;bottom:-40vmax;border-radius:50%;background:radial-gradient(circle,rgba(193,18,31,.25),transparent 62%);pointer-events:none}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 20% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 20% 30%,#000 10%,transparent 75%)}
+.contact h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.035em;margin-bottom:18px}.contact p{color:var(--mute);font-size:17.5px}
+.contact .cta a{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+.contact .cta a:hover{border-color:#fff}
+.contact .cta a.main{background:#f3f6fb;color:#0a2c52;border-color:#f3f6fb}
+.contact .cta a.main:hover{background:#fff;color:#0a2c52;box-shadow:4px 4px 0 #c1121f}
+.contact .cta svg{width:18px;height:18px;fill:currentColor}
+.contact .cols2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:start}
+.meta{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.meta li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.meta li>span:first-child{font:500 12px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9fb6d3}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:clamp(22px,3vw,34px);border-radius:20px;background:rgba(6,20,40,.4);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .form .full{grid-column:1/-1}
-.form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.form input,.form select,.form textarea{width:100%;font:16px Literata,Georgia,serif;padding:11px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,var(--ink));color:var(--bg)}
-.form select option{background:var(--ink);color:var(--bg)}
-/* A faixa de contato usa as cores invertidas da aba, então os controles nativos precisam do esquema oposto. */
-body[data-mode=sap] .contact{color-scheme:light}body[data-mode=mob] .contact{color-scheme:dark}
+.form label{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c4d3e6;margin-bottom:8px}
+.form input,.form select,.form textarea{width:100%;font:16px var(--serif);padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.form input:hover,.form select:hover,.form textarea:hover{border-color:rgba(255,255,255,.38)}
+.form select option{background:#0a2c52;color:#fff}
 .form textarea{min-height:150px;resize:vertical}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red)}
-.form .send{justify-self:start;font:600 16px Literata,Georgia,serif;min-height:48px;padding:0 24px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
-.form .send:disabled{opacity:.6;cursor:wait}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:#9fd0ff;background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(159,208,255,.18)}
+.form .send{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:600 16px var(--serif);min-height:52px;padding:0 26px;border-radius:12px;border:0;background:#c1121f;color:#fff;cursor:pointer;transition:background-color .25s,transform .25s var(--ease),box-shadow .25s}
+.form .send:hover{background:#d91a28;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(193,18,31,.8)}
+.form .send:hover .arr{transform:translateX(4px)}
+.form .send:disabled{opacity:.6;cursor:wait;transform:none}
 .hp{position:absolute;left:-9999px}
 .status{font-size:15px;min-height:1.5em;margin:0}
-.status.ok,.status.err{font-weight:600}.status.ok::before{content:"✓ "}.status.err::before{content:"! "}
+.status.ok,.status.err{font-weight:600}.status.ok{color:#9be7b4}.status.err{color:#ffc2c6}.status.ok::before{content:"✓ "}.status.err::before{content:"! "}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(64px,8vw,104px);padding:26px 0 30px;border-top:1px solid var(--line);font-size:14px;color:#9fb6d3}
+.foot a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600}
+.foot a:hover .arr{transform:translateY(-3px)}
 @media(max-width:860px){.contact .cols2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}.form .send{justify-self:stretch;justify-content:center}}
 </style>
-<section class="band contact" id="contato"><div class="wrap cols2"><div>
-  <h2 data-for="sap"><span lang="pt-BR">Vamos conversar</span><span lang="en">Let's talk</span></h2>
+<section class="band contact" id="contato"><div class="wrap"><div class="cols2"><div class="rv">
+  <div class="kick"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></div>
+  <h2 data-for="sap"><span lang="pt-BR">Vamos <em>conversar</em></span><span lang="en">Let's <em>talk</em></span></h2>
   <p data-for="sap"><span lang="pt-BR">Estou aberto a oportunidades em consultorias e times SAP. Mande uma mensagem pelo formulário ou fale comigo pelo LinkedIn.</span><span lang="en">I am open to opportunities at SAP consultancies and teams, including remote roles. Send a message through the form or reach me on LinkedIn.</span></p>
-  <h2 data-for="mob"><span lang="pt-BR">Conte o que você precisa</span><span lang="en">Tell me what you need</span></h2>
+  <h2 data-for="mob"><span lang="pt-BR">Conte o que você <em>precisa</em></span><span lang="en">Tell me what you <em>need</em></span></h2>
   <p data-for="mob"><span lang="pt-BR">Descreva a tarefa que toma o seu tempo ou o sistema que precisa conversar com outro. Eu respondo com perguntas para entender o problema e, depois, com uma proposta de escopo, prazo e valor.</span><span lang="en">Describe the task that eats your time, or the system that needs to talk to another one. I reply with questions to understand the problem, then with a proposal covering scope, timeline and price.</span></p>
   <div class="cta">
-    <a class="btn main" href="https://www.linkedin.com/in/lucas-lemes-f%C3%A9lix-649034325">LinkedIn</a>
-    <a class="btn" href="https://github.com/Lfelix05">GitHub · Lfelix05</a>
+    <a class="btn main" href="https://www.linkedin.com/in/lucas-lemes-f%C3%A9lix-649034325"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.2h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9v5.6h-4z"/></svg>LinkedIn</a>
+    <a class="btn" href="https://github.com/Lfelix05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub · Lfelix05</a>
   </div>
-  <small>Lucas Lemes Félix · Colatina, ES · <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></small>
+  <ul class="meta">
+    <li><span><span lang="pt-BR">Local</span><span lang="en">Location</span></span><span>Colatina, ES · <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></span></li>
+    <li><span><span lang="pt-BR">Idiomas</span><span lang="en">Languages</span></span><span><span lang="pt-BR">Português · inglês avançado</span><span lang="en">Portuguese · advanced English</span></span></li>
+  </ul>
   </div>
-  <form class="form" id="cform" novalidate>
+  <form class="form rv" id="cform" novalidate style="--d:.12s">
     <div><label for="fNome"><span lang="pt-BR">Nome</span><span lang="en">Name</span></label><input id="fNome" name="nome" autocomplete="name" required></div>
     <div><label for="fEmail"><span lang="pt-BR">Seu e-mail</span><span lang="en">Your email</span></label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
     <div class="full"><label for="fAssunto"><span lang="pt-BR">Assunto</span><span lang="en">Subject</span></label>
       <select id="fAssunto" name="assunto"><option value="vaga"></option><option value="freelance"></option><option value="outro"></option></select></div>
     <div class="full"><label for="fMsg"><span lang="pt-BR">Mensagem</span><span lang="en">Message</span></label><textarea id="fMsg" name="mensagem" required></textarea></div>
     <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="send" type="submit"><span lang="pt-BR">Enviar mensagem</span><span lang="en">Send message</span></button>
+    <button class="send" type="submit"><span lang="pt-BR">Enviar mensagem</span><span lang="en">Send message</span><span class="arr" aria-hidden="true">→</span></button>
     <p class="status full" id="fStatus" role="status"></p>
   </form>
+  </div>
+  <div class="foot"><span>© 2026 Lucas Lemes Félix · Colatina, ES · <span lang="pt-BR">Brasil</span><span lang="en">Brazil</span></span><a href="#sobre"><span lang="pt-BR">Voltar ao topo</span><span lang="en">Back to top</span><span class="arr" aria-hidden="true">↑</span></a></div>
 </div></section>
+</main>
 
 <script>
 {
@@ -398,11 +583,24 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* L({pt,en}) devolve os dois textos; o CSS mostra só o do idioma atual. Textos sem tradução passam direto. */
 const L=o=>typeof o==='string'?o:'<span lang="pt-BR">'+o.pt+'</span><span lang="en">'+o.en+'</span>';
 const lang=()=>document.documentElement.dataset.lang;
+const pad=n=>String(n).padStart(2,'0');
 
-/* Destaque simples: comentários de ABAP ("), Python (#) e SQL (--) em itálico. */
+/* Realce de código: comentários de ABAP ("), Python (#), SQL (--) e CDS (//) em itálico;
+   em ABAP e CDS também palavras-chave, textos entre aspas, chamadas de função e números.
+   Cada linha vira um <span class="ln"> para a numeração por contador CSS. */
+const KW={abap:/^(?:LOOP|AT|ASSIGNING|FIELD-SYMBOL|DATA|IF|ELSE|ENDIF|ENDLOOP|APPEND|VALUE|TO|SELECT|FROM|WHERE|AND|OR|NOT|IN|INTO|TABLE|CHECK|RETURN|FORM|ENDFORM|USING|CHANGING|PERFORM|TYPE|NEW|GET|TIME|STAMP|FIELD|MODIFY|UPDATE|SET|INSERT)$/,
+ cds:/^(?:define|view|as|select|from|inner|left|outer|join|on|key|group|by|case|when|then|else|end|cast|is|not|null|and)$/};
+const TK=/('[^']*'|\|[^|]*\|)|([A-Za-z_]\w*(?:-[A-Za-z_]\w*)*)(\s*\()?|(\d+)/g;
+const paint=(s,kind)=>{const kw=KW[kind];if(!kw)return esc(s);
+ let out='',i=0,m;TK.lastIndex=0;
+ while((m=TK.exec(s))){out+=esc(s.slice(i,m.index));i=TK.lastIndex;
+  if(m[1])out+='<span class="s">'+esc(m[1])+'</span>';
+  else if(m[2]){out+=kw.test(m[2])?'<span class="k">'+m[2]+'</span>':m[3]?'<span class="f">'+m[2]+'</span>':m[2];if(m[3])out+=esc(m[3]);}
+  else out+='<span class="n">'+m[4]+'</span>';}
+ return out+esc(s.slice(i));};
 const hl=(code,kind)=>code.split('\n').map(l=>{
  const m=kind==='abap'?l.match(/^(.*?)(".*)$/):kind==='py'?l.match(/^(.*?)(#.*)$/):kind==='sql'?l.match(/^(.*?)(--.*)$/):kind==='cds'?l.match(/^(.*?)(\/\/.*)$/):null;
- return m?esc(m[1])+'<span class="c">'+esc(m[2])+'</span>':esc(l);}).join('\n');
+ return '<span class="ln">'+(m?paint(m[1],kind)+'<span class="c">'+esc(m[2])+'</span>':paint(l,kind))+'</span>';}).join('');
 
 const cases=[
  {tags:['SAP SD','ABAP OO',{pt:'Em produção',en:'In production'}],
@@ -689,12 +887,14 @@ const part=([h,c])=>{
  return '<h4>'+L(h)+'</h4>'+inner;};
 const tagsHtml=t=>t.map((x,j)=>'<span'+(j===0?' class="m"':'')+'>'+L(x)+'</span>').join('');
 const metricHtml=m=>'<div class="metric"><b>'+L(m[0])+'</b>'+L(m[1])+'</div>';
+const caseNo=i=>L({pt:'Caso',en:'Case'})+' <b>'+pad(i+1)+'</b>';
 document.getElementById('caseGrid').innerHTML=cases.map((c,i)=>
- '<article class="case"><div class="tags">'+tagsHtml(c.tags)+'</div><h3>'+L(c.title)+'</h3><p>'+L(c.summary)+'</p>'+metricHtml(c.metric)+
- '<button type="button" class="read" data-i="'+i+'">'+L({pt:'Ler o estudo de caso →',en:'Read the case study →'})+'</button></article>').join('');
+ '<article class="case rv" style="--d:'+(i%2*.1)+'s"><div class="case-top"><span class="no">'+caseNo(i)+'</span><div class="tags">'+tagsHtml(c.tags)+'</div></div><h3>'+L(c.title)+'</h3><p>'+L(c.summary)+'</p>'+metricHtml(c.metric)+
+ '<button type="button" class="read" data-i="'+i+'">'+L({pt:'Ler o estudo de caso',en:'Read the case study'})+'<span class="arr" aria-hidden="true">→</span></button></article>').join('');
 
 const dlg=document.getElementById('caseDlg');let cur=0;
 const showCase=i=>{cur=i;const c=cases[i];codes.length=0;
+ document.getElementById('dlgNo').innerHTML=caseNo(i)+' / '+pad(cases.length);
  document.getElementById('dlgTags').innerHTML=tagsHtml(c.tags);
  document.getElementById('dlgTitle').innerHTML=L(c.title);
  const b=document.getElementById('dlgBody');b.innerHTML=metricHtml(c.metric)+c.body.map(part).join('');b.scrollTop=0;
@@ -717,9 +917,9 @@ const openCase=i=>{
  if(calm()||!card)return;
  busy=true;card.classList.add('away');
  dlg.style.transformOrigin='top left';
- const a=dlg.animate([{transform:fromCard(card),borderRadius:'10px'},{transform:'none',borderRadius:'14px'}],{duration:460,easing:EASE});
- parts().forEach(el=>el.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:460,easing:'ease-out'}));
- backdrop(0,1,460);
+ const a=dlg.animate([{transform:fromCard(card),borderRadius:'16px'},{transform:'none',borderRadius:'20px'}],{duration:480,easing:EASE});
+ parts().forEach(el=>el.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:480,easing:'ease-out'}));
+ backdrop(0,1,480);
  a.onfinish=()=>{busy=false;};
 };
 const closeCase=()=>{
@@ -737,14 +937,12 @@ const closeCase=()=>{
  dlg.style.transformOrigin='top left';
  parts().forEach(el=>el.animate([{opacity:1},{opacity:0,offset:.35},{opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}));
  backdrop(1,0,380);
- dlg.animate([{transform:'none',borderRadius:'14px'},{transform:fromCard(card),borderRadius:'10px'}],{duration:380,easing:EASE,fill:'forwards'}).onfinish=()=>{
+ dlg.animate([{transform:'none',borderRadius:'20px'},{transform:fromCard(card),borderRadius:'16px'}],{duration:380,easing:EASE,fill:'forwards'}).onfinish=()=>{
   done();dlg.getAnimations({subtree:true}).forEach(x=>x.cancel());};
 };
 document.getElementById('caseGrid').addEventListener('click',e=>{
  const card=e.target.closest('.case');if(!card)return;
  const i=[...cards()].indexOf(card);if(i>=0)openCase(i);});
-document.getElementById('caseGrid').addEventListener('keydown',e=>{
- if(e.target.classList.contains('case')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.querySelector('.read').click();}});
 document.getElementById('dlgClose').addEventListener('click',closeCase);
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeCase();});
 dlg.addEventListener('close',()=>{const c=cards()[cur];cards().forEach(x=>x.classList.remove('away'));if(c&&inView(c))c.querySelector('.read').focus({preventScroll:true});});
@@ -770,7 +968,9 @@ const svcs=[
   i:[{pt:'Login e dados por usuário com Firebase',en:'Sign-in and per-user data with Firebase'},{pt:'Gráficos, mapas e localização',en:'Charts, maps and location'},{pt:'Recursos de IA integrados',en:'Built-in AI features'}],
   ex:{pt:'app de finanças pessoais com conselheiro de IA, publicado como APK.',en:'a personal finance app with an AI advisor, released as an APK.'}}
 ];
-document.getElementById('svcGrid').innerHTML=svcs.map(s=>'<article class="sv"><h3>'+L(s.t)+'</h3><p>'+L(s.d)+'</p><ul>'+s.i.map(x=>'<li>'+L(x)+'</li>').join('')+
+/* Ícones de traço simples, na ordem dos serviços: planilha, integração, celular. */
+const svcIcons=['<path d="M4 4.5h16v15H4zM4 9.5h16M4 14.5h16M10 4.5v15"/>','<circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M8 11l8-4.3M8 13l8 4.3"/>','<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'];
+document.getElementById('svcGrid').innerHTML=svcs.map((s,k)=>'<article class="sv rv" style="--d:'+k*.1+'s"><div class="sv-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+svcIcons[k%3]+'</svg></span><span class="no">'+pad(k+1)+'</span></div><h3>'+L(s.t)+'</h3><p>'+L(s.d)+'</p><ul class="chk">'+s.i.map(x=>'<li>'+L(x)+'</li>').join('')+
  '</ul><div class="ex"><b>'+L({pt:'Exemplo real:',en:'Real example:'})+'</b> '+L(s.ex)+'</div></article>').join('');
 
 const steps=[
@@ -779,7 +979,7 @@ const steps=[
  [{pt:'Entregas em etapas',en:'Delivery in stages'},{pt:'Você acompanha e testa versões parciais, com espaço para ajustes.',en:'You follow along and test partial versions, with room for changes.'}],
  [{pt:'Entrega completa',en:'Full handover'},{pt:'Projeto funcionando, código-fonte e instruções de uso.',en:'A working project, source code and usage instructions.'}]
 ];
-document.getElementById('stepList').innerHTML=steps.map(([t,d])=>'<li><b>'+L(t)+'</b><span>'+L(d)+'</span></li>').join('');
+document.getElementById('stepList').innerHTML=steps.map(([t,d],k)=>'<li class="rv" style="--d:'+k*.1+'s"><b>'+L(t)+'</b><span>'+L(d)+'</span></li>').join('');
 
 const gh='https://github.com/Lfelix05/';
 const projs=[
@@ -797,10 +997,12 @@ const projs=[
   links:[[{pt:'Código',en:'Code'},gh+'OnRole']]}
 ];
 const ghIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>';
-document.getElementById('projGrid').innerHTML=projs.map(p=>{const repo=p.links[0][1];
- return '<article class="card"><div class="kind">'+L(p.kind)+'</div><h3><a href="'+esc(repo)+'">'+L(p.title)+'</a></h3><p>'+L(p.text)+'</p><ul>'+
+const dlIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>';
+/* O primeiro projeto aparece em destaque, ocupando a linha inteira. */
+document.getElementById('projGrid').innerHTML=projs.map((p,n)=>{const repo=p.links[0][1];
+ return '<article class="card rv'+(n===0?' feat':'')+'" style="--d:'+(n===0?0:(n-1)*.1)+'s"><div class="c-top"><span class="kind">'+L(p.kind)+'</span>'+(n===0?'<span class="feat-b">'+L({pt:'Destaque',en:'Featured'})+'</span>':'<span class="no">'+pad(n+1)+'</span>')+'</div><h3><a href="'+esc(repo)+'">'+L(p.title)+'</a></h3><p>'+L(p.text)+'</p><ul>'+
  p.items.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul><div class="links2">'+
- p.links.map(([t,u],k)=>'<a href="'+esc(u)+'"'+(k===0?' class="gh">'+ghIcon:'>')+L(k===0?{pt:'Ver no GitHub',en:'View on GitHub'}:t)+' →</a>').join('')+'</div></article>';}).join('');
+ p.links.map(([t,u],k)=>'<a href="'+esc(u)+'"'+(k===0?'>'+ghIcon+L({pt:'Ver no GitHub',en:'View on GitHub'}):' class="alt">'+dlIcon+L(t))+'<span class="arr" aria-hidden="true">→</span></a>').join('')+'</div></article>';}).join('');
 
 const stack=[
  ['SAP',[{pt:'ABAP e ABAP OO',en:'ABAP and ABAP OO'},'CDS Views',{pt:'OData (SAP Gateway)',en:'OData (SAP Gateway)'},'SAP SD',{pt:'SAP FI (contas a pagar)',en:'SAP FI (accounts payable)'},{pt:'Debugger e análise de standard',en:'Debugger and standard code analysis'},{pt:'Jobs e integrações HTTP',en:'Background jobs and HTTP integrations'}]],
@@ -808,7 +1010,7 @@ const stack=[
  [{pt:'Back-end e automação',en:'Back end and automation'},['Node.js','Python',{pt:'Pandas e Pyodbc',en:'Pandas and Pyodbc'},{pt:'APIs REST e JSON',en:'REST APIs and JSON'}]],
  [{pt:'Também trabalho com',en:'Also'},[{pt:'Flutter e Dart',en:'Flutter and Dart'},'Firebase','Git e GitHub']]
 ];
-const colsHtml=list=>list.map(([h,l])=>'<div><h3>'+L(h)+'</h3><ul>'+l.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul></div>').join('');
+const colsHtml=list=>list.map(([h,l],k)=>'<div class="sk rv" style="--d:'+k*.08+'s"><h3><span>'+L(h)+'</span><small aria-hidden="true">'+pad(l.length)+'</small></h3><ul>'+l.map(i=>'<li>'+L(i)+'</li>').join('')+'</ul></div>').join('');
 document.getElementById('stackCols').innerHTML=colsHtml(stack);
 /* Aba Mobile: levantado dos repositórios públicos (pubspec.yaml, requirements.txt, workflows). */
 const stackMob=[
@@ -823,7 +1025,7 @@ const learn=[
  ['RAP',{pt:'ABAP RESTful Application Programming Model: o modelo atual para criar aplicações e APIs transacionais no S/4HANA, construído sobre CDS.',en:'The ABAP RESTful Application Programming Model: the current way to build transactional apps and APIs on S/4HANA, built on top of CDS.'}],
  ['ABAP Cloud',{pt:'Desenvolvimento com APIs liberadas e extensões sem modificar o standard (clean core), base da certificação.',en:'Development with released APIs and extensions that leave the standard untouched (clean core), the basis of the certification.'}]
 ];
-document.getElementById('learnGrid').innerHTML=learn.map(([t,d])=>'<article class="lc"><span class="st">'+L({pt:'Em estudo',en:'In progress'})+'</span><h3>'+L(t)+'</h3><p>'+L(d)+'</p></article>').join('');
+document.getElementById('learnGrid').innerHTML=learn.map(([t,d],k)=>'<article class="lc rv" style="--d:'+k*.1+'s"><span class="st">'+L({pt:'Em estudo',en:'In progress'})+'</span><h3>'+L(t)+'</h3><p>'+L(d)+'</p></article>').join('');
 
 /* Abas por área */
 const setMode=m=>{document.body.dataset.mode=m;
@@ -863,6 +1065,40 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   if(r.ok){form.reset();syncAssunto();say('ok','ok');}else say('err','err');}
  catch(err){say('err','err');}
  finally{btn.disabled=false;}});
+
+/* Entrada ao rolar: cada .rv ganha .in ao aparecer; ao fim da animação a classe sai,
+   para não interferir nos efeitos de hover. .seen fica para sempre (usada pelas barras). */
+const reveal=el=>{el.classList.add('in','seen');
+ const end=ev=>{if(ev.target!==el||ev.animationName!=='rv')return;el.removeEventListener('animationend',end);el.classList.remove('rv','in');};
+ el.addEventListener('animationend',end);};
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);reveal(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.rv').forEach(reveal);
+
+/* Holofote nos cartões: posição do ponteiro em variáveis CSS. */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.case,.card,.sv');if(!c)return;
+ const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+
+/* Cabeçalho: barra de leitura e menu no celular. */
+const topBar=document.getElementById('top'),menuBtn=document.getElementById('menuBtn');
+let ticking=false;
+const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const h=document.documentElement;
+ topBar.style.setProperty('--p',(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)).toFixed(4));ticking=false;});};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+const setMenu=o=>{topBar.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);};
+menuBtn.addEventListener('click',()=>setMenu(!topBar.classList.contains('open')));
+document.getElementById('mainNav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('click',e=>{if(!e.target.closest('.top'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&topBar.classList.contains('open')){setMenu(false);menuBtn.focus();}});
+
+/* Link ativo no menu conforme a seção que está no meio da tela. */
+const navLinks=[...document.querySelectorAll('#mainNav a')];
+if('IntersectionObserver' in window){
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  navLinks.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}),{rootMargin:'-45% 0px -50% 0px'});
+ navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)spy.observe(s);});
+}
 
 /* Idioma */
 const titles={pt:'Lucas Félix · Portfólio',en:'Lucas Félix · Portfolio'};
