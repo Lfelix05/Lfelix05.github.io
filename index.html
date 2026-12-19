@@ -7,13 +7,17 @@
 <meta name="claude:search" content="Portfólio bilíngue (português e inglês) de um desenvolvedor ABAP SAP. Abre com um cabeçalho sobre a pessoa e botão de currículo; um seletor troca entre trabalhos de ABAP SAP (estudos de caso com trechos de código, stack com CDS e OData, e estudos em andamento) e de mobile e automação (serviços, projetos e processo), com formulário de contato. Parece um site de portfólio de desenvolvedor.">
 <meta name="description" content="Lucas Lemes Félix: desenvolvedor ABAP SAP (SD e FI) com integrações em Node.js, automações em Python e apps em Flutter. Estudos de caso, projetos e contato.">
 <meta name="theme-color" content="#0a2c52">
+<!-- Endereço oficial do site (domínio próprio, ver arquivo CNAME). Evita que buscadores tratem o endereço antigo como página duplicada. -->
+<link rel="canonical" href="https://lfelix.dev/">
 <!-- Prévia do link ao compartilhar (LinkedIn, WhatsApp). og:image e og:url precisam do endereço completo onde o site estiver publicado. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lfelix">
 <meta property="og:title" content="Lucas Lemes Félix · Desenvolvedor ABAP SAP">
 <meta property="og:description" content="Estudos de caso em SAP SD e FI, integrações SAP com Node.js e SQL Server, automações em Python e apps em Flutter.">
-<meta property="og:url" content="https://lfelix05.github.io/">
-<meta property="og:image" content="https://lfelix05.github.io/og.png">
+<meta property="og:url" content="https://lfelix.dev/">
+<meta property="og:image" content="https://lfelix.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Lucas Lemes Félix, desenvolvedor ABAP SAP · lfelix.dev">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
@@ -1052,7 +1056,7 @@ const msgs={
  en:{fill:'Please fill in your name, a valid email and the message.',off:'Messaging is not active on this version of the site yet. Meanwhile, reach me on LinkedIn.',sending:'Sending…',ok:'Message sent. Thank you! I will reply soon.',err:'The message could not be sent. Please try again or reach me on LinkedIn.'}};
 const syncAssunto=()=>{sel.selectedIndex=document.body.dataset.mode==='mob'?1:0;};
 /* Endereço do serviço de formulário (Formspree). Enquanto estiver vazio, o formulário avisa que o envio não está ativo. */
-const FORM_ENDPOINT='';
+const FORM_ENDPOINT='https://formspree.io/f/xljnwykz';
 const form=document.getElementById('cform'),st=document.getElementById('fStatus');
 const say=(k,c)=>{st.textContent=msgs[lang()][k];st.className='status full '+(c||'');};
 form.addEventListener('submit',async e=>{e.preventDefault();
@@ -1061,6 +1065,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  if(!FORM_ENDPOINT){say('off','err');return;}
  const btn=form.querySelector('.send');btn.disabled=true;say('sending');
  try{const fd=new FormData(form);fd.set('assunto',sel.options[sel.selectedIndex].text);fd.set('idioma',lang());
+  fd.set('_subject','Portfólio lfelix.dev: '+sel.options[sel.selectedIndex].text+' ('+form.nome.value.trim()+')');
   const r=await fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}});
   if(r.ok){form.reset();syncAssunto();say('ok','ok');}else say('err','err');}
  catch(err){say('err','err');}
